@@ -1,0 +1,41 @@
+.updates { max-width: 1030px; --highlight: #88e4da; }
+.updates-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 62px 46px; border-bottom: 1px solid var(--line); }
+.updates-hero h1 { font-size: clamp(46px, 6vw, 74px); line-height: 1.1; font-weight: 600; letter-spacing: -.052em; }
+.updates-hero p { margin-top: 12px; color: var(--muted); font-weight: 500; }
+.feed { display: inline-flex; gap: 9px; align-items: center; padding: 10px 18px; border-radius: 24px; border: 1px solid #41454a; white-space: nowrap; font-size: 15px; }
+.feed svg { color: var(--highlight); }
+.feed:hover { background: var(--surface); border-color: var(--muted); }
+.versions span { color: var(--text); font-weight: 600; margin-bottom: 10px; }
+.history { display: grid; grid-template-columns: 23% minmax(0, 700px); gap: 4%; padding: 56px 0 96px; }
+.versions { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.versions a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.versions a:not(.feed)::before { content: ""; width: 16px; height: 1px; background: currentColor; }
+.versions a:hover, .release-meta a:hover { color: white; }
+.history article + article { border-top: 1px solid var(--line); padding-top: 52px; margin-top: 56px; }
+.history article { color: #bfc1c8; line-height: 1.65; }
+.release-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 14px; }
+.release-meta a { color: var(--highlight); font-weight: 600; }
+.history h2, .history h3 { color: var(--text); font-weight: 600; text-wrap: balance; }
+.history h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.045em; margin: 14px 0 18px; }
+.history .lead { color: #e3e3e6; font-size: 20px; line-height: 1.5; letter-spacing: -.015em; }
+.history h3 { font-size: 22px; letter-spacing: -.025em; margin: 32px 0 8px; }
+.history p + p { margin-top: 12px; }
+@media (max-width: 760px) {
+  .versions span { font-size: 14px; margin: 0; }
+  .feed { font-size: 13px; padding: 10px 13px; gap: 7px; }
+  .updates-hero { gap: 8px; padding-block: 36px 26px; }
+  .updates-hero p { font-size: 14px; margin-top: 8px; }
+  .history { display: block; padding: 8px 0 60px; }
+  .versions { position: static; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 20px; margin-bottom: 32px; font-size: 15px; }
+  .versions a:not(.feed)::before { display: none; }
+  .history article { font-size: 16px; }
+  .history .lead { font-size: 18px; }
+  .release-meta { font-size: 13px; }
+}
+@media (max-width: 510px) {
+  .updates-hero h1 { font-size: clamp(32px, 10.2vw, 50px); }
+}
+@media (max-width: 370px) {
+  .feed { padding: 10px 8px; gap: 5px; }
+  .versions { column-gap: 14px; }
+}

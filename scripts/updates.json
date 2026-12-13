@@ -1,0 +1,95 @@
+[
+  {
+    "version": "1.0.6",
+    "fr": {
+      "status": "Soumise à Apple le 13 décembre 2026",
+      "title": "Plus de place pour le film",
+      "intro": "Changer de langue au milieu d’une scène, vérifier la qualité ou programmer l’arrêt de la lecture… Les commandes de ReelFin se font plus discrètes et les réglages s’ouvrent directement dans le lecteur.",
+      "sections": [
+        ["iPhone et iPad", [
+          "Les menus en Liquid Glass s’ouvrent près du bouton que vous touchez. Le menu des réglages indique la vitesse de lecture, la qualité et le temps restant avant l’arrêt automatique.",
+          "L’audio et les sous-titres gardent leurs propres raccourcis. À l’ouverture d’une longue liste, la piste active est déjà visible.",
+          "Sur les vidéos compatibles, le mode Image dans l’image permet de continuer à regarder en ouvrant une autre app. Le zoom et le retour au format d’origine restent accessibles en haut de l’écran."
+        ]],
+        ["Apple TV", [
+          "L’heure de fin estimée s’ajuste à la vitesse de lecture. À côté du titre, vous retrouvez les formats du fichier, comme la 4K, le HDR10+ et le Dolby Vision.",
+          "Le menu Qualité sépare le fichier d’origine, le mode automatique et les conversions. Les débits sont alignés pour faciliter la comparaison.",
+          "Un seul cadre suit les mouvements de la télécommande. La coche reste sur la qualité utilisée. La touche Retour vous ramène au réglage que vous venez de consulter."
+        ]],
+        ["Lecture et cache", [
+          "Sur les vidéos compatibles, la barre de lecture distingue la partie déjà lue en blanc et les passages chargés en gris clair. Après un saut, les portions encore à charger restent visibles entre les deux.",
+          "ReelFin vérifie ces informations uniquement lorsque la barre est affichée. Si vous fermez la fenêtre Image dans l’image alors que l’app est en arrière-plan, le préchargement se suspend."
+        ]],
+        ["Réglages iCloud", [
+          "Quand vous réactivez la synchronisation, ReelFin vérifie d’abord les réglages plus récents dans iCloud. Les préférences de langue et de qualité s’appliquent à la prochaine lecture sans interrompre la vidéo en cours.",
+          "La synchronisation de l’écran d’accueil, de la taille des sous-titres et des préférences de téléchargement est plus fiable entre appareils. Si iCloud est indisponible, ReelFin vous le signale."
+        ]]
+      ]
+    },
+    "en": {
+      "status": "Submitted to Apple on December 13, 2026",
+      "title": "More room for the film",
+      "intro": "Switch languages in the middle of a scene, check the video quality or set a sleep timer. The new controls take up less space and open right over the video.",
+      "sections": [
+        ["iPhone and iPad", [
+          "Compact Liquid Glass menus open next to the button you tap. The settings menu shows your current playback speed, quality and sleep timer at a glance.",
+          "Audio and subtitles still have dedicated shortcuts. Open a long list of tracks and the active one is already in view.",
+          "Picture in Picture lets you keep watching supported videos while you use another app. Zoom in or fit the video to the screen using the controls at the top."
+        ]],
+        ["Apple TV", [
+          "The estimated finish time adjusts to your playback speed. Source formats such as 4K, HDR10+ and Dolby Vision appear next to the title.",
+          "The quality menu separates the original file, automatic quality and conversion options. Bitrates line up so you can compare them easily.",
+          "A single highlight follows your remote while a checkmark stays on the active quality. Press Back to return to the setting you just opened."
+        ]],
+        ["Playback and buffering", [
+          "On supported videos, the timeline shows what you’ve watched in white and what’s loaded in light grey. Skip ahead and you can still see any gaps that haven’t loaded yet.",
+          "ReelFin checks these ranges only while the timeline is visible. Closing Picture in Picture while the app is in the background also pauses preloading."
+        ]],
+        ["iCloud settings", [
+          "When you turn sync back on, ReelFin checks iCloud for newer settings first. Language and quality preferences take effect the next time you play a video without interrupting the current one.",
+          "The Home screen, subtitle size and download preferences now reflect changes from other devices more reliably. ReelFin also lets you know when iCloud is unavailable."
+        ]]
+      ]
+    }
+  },
+  {
+    "version": "1.0.5",
+    "fr": {
+      "title": "Reprendre au bon moment",
+      "intro": "ReelFin réutilise les passages déjà chargés pour réduire l’attente quand vous reprenez un film ou revenez à une scène.",
+      "sections": [
+        ["iPhone et iPad", ["Vous avez arrêté un épisode pendant la première minute ? La fiche indique désormais votre position à la seconde près."]],
+        ["Apple TV", ["Dès que vous sélectionnez un titre, ReelFin peut préparer la reprise. La taille du cache vidéo s’adapte à l’espace libre sur votre Apple TV."]],
+        ["Premiers pas", ["Un nouveau guide en français et en anglais vous accompagne de la connexion à votre serveur Jellyfin jusqu’à la première lecture."]]
+      ]
+    },
+    "en": {
+      "title": "Right where you left off",
+      "intro": "ReelFin reuses parts of the video it has already loaded to cut down on waiting when you resume a film or go back to a scene.",
+      "sections": [
+        ["iPhone and iPad", ["Stopped partway through the first minute? The details page now shows your resume position in seconds."]],
+        ["Apple TV", ["ReelFin can prepare playback as soon as you highlight a title. The video cache adapts to the free space on your Apple TV."]],
+        ["Getting started", ["A new guide in English and French walks you through connecting to your Jellyfin server and playing your first video."]]
+      ]
+    }
+  },
+  {
+    "version": "1.0.4",
+    "fr": {
+      "title": "Votre médiathèque hors connexion",
+      "intro": "Sur iPhone et iPad, téléchargez les films et épisodes compatibles avant de partir. ReelFin transmet votre progression à Jellyfin dès que le réseau revient.",
+      "sections": [
+        ["Lecture et formats", ["Choisissez la qualité d’origine ou une conversion en 1080p, 720p ou 480p selon le fichier. La section Infos techniques détaille la vidéo, les pistes audio et les sous-titres.", "La lecture de certains fichiers MKV, HDR et Dolby Vision a été améliorée, ainsi que la prise en charge des pistes DTS, TrueHD et FLAC et des sous-titres forcés."]],
+        ["À chacun ses réglages", ["Sur iPhone et iPad, configurez l’enchaînement des épisodes et le saut automatique du générique. Sur Apple TV, personnalisez les sections de l’accueil et la qualité par défaut."]]
+      ]
+    },
+    "en": {
+      "title": "Take your library offline",
+      "intro": "Download compatible films and episodes on iPhone and iPad before you leave. ReelFin sends your progress back to Jellyfin when you reconnect.",
+      "sections": [
+        ["Playback and formats", ["Keep the original quality or choose a 1080p, 720p or 480p conversion when available. Technical information on the details page covers video, audio tracks and subtitles.", "Playback is more reliable for a wider range of MKV, HDR and Dolby Vision files, with improvements for DTS, TrueHD and FLAC audio and forced subtitles."]],
+        ["Personal settings", ["On iPhone and iPad, choose whether to play the next episode or skip the intro automatically. On Apple TV, customise your Home sections and default video quality."]]
+      ]
+    }
+  }
+]

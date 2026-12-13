@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>What’s new · ReelFin</title>
+    <link>https://reelfin.flowly.ovh/updates/</link>
+    <language>en</language>
+    <description>Explore new features and fixes in each version of ReelFin for iPhone, iPad and Apple TV.</description>
+    <atom:link href="https://reelfin.flowly.ovh/updates/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ReelFin 1.0.6 · More room for the film</title>
+      <link>https://reelfin.flowly.ovh/updates/#v1-0-6</link>
+      <guid>https://reelfin.flowly.ovh/updates/#v1-0-6</guid>
+      <description>&lt;p&gt;Submitted to Apple on December 13, 2026&lt;/p&gt;&lt;p class="lead"&gt;Switch languages in the middle of a scene, check the video quality or set a sleep timer. The new controls take up less space and open right over the video.&lt;/p&gt;
+&lt;h3&gt;iPhone and iPad&lt;/h3&gt;
+&lt;p&gt;Compact Liquid Glass menus open next to the button you tap. The settings menu shows your current playback speed, quality and sleep timer at a glance.&lt;/p&gt;
+&lt;p&gt;Audio and subtitles still have dedicated shortcuts. Open a long list of tracks and the active one is already in view.&lt;/p&gt;
+&lt;p&gt;Picture in Picture lets you keep watching supported videos while you use another app. Zoom in or fit the video to the screen using the controls at the top.&lt;/p&gt;
+&lt;h3&gt;Apple TV&lt;/h3&gt;
+&lt;p&gt;The estimated finish time adjusts to your playback speed. Source formats such as 4K, HDR10+ and Dolby Vision appear next to the title.&lt;/p&gt;
+&lt;p&gt;The quality menu separates the original file, automatic quality and conversion options. Bitrates line up so you can compare them easily.&lt;/p&gt;
+&lt;p&gt;A single highlight follows your remote while a checkmark stays on the active quality. Press Back to return to the setting you just opened.&lt;/p&gt;
+&lt;h3&gt;Playback and buffering&lt;/h3&gt;
+&lt;p&gt;On supported videos, the timeline shows what you’ve watched in white and what’s loaded in light grey. Skip ahead and you can still see any gaps that haven’t loaded yet.&lt;/p&gt;
+&lt;p&gt;ReelFin checks these ranges only while the timeline is visible. Closing Picture in Picture while the app is in the background also pauses preloading.&lt;/p&gt;
+&lt;h3&gt;iCloud settings&lt;/h3&gt;
+&lt;p&gt;When you turn sync back on, ReelFin checks iCloud for newer settings first. Language and quality preferences take effect the next time you play a video without interrupting the current one.&lt;/p&gt;
+&lt;p&gt;The Home screen, subtitle size and download preferences now reflect changes from other devices more reliably. ReelFin also lets you know when iCloud is unavailable.&lt;/p&gt;
+</description>
+    </item>
+    <item>
+      <title>ReelFin 1.0.5 · Right where you left off</title>
+      <link>https://reelfin.flowly.ovh/updates/#v1-0-5</link>
+      <guid>https://reelfin.flowly.ovh/updates/#v1-0-5</guid>
+      <description>&lt;p class="lead"&gt;ReelFin reuses parts of the video it has already loaded to cut down on waiting when you resume a film or go back to a scene.&lt;/p&gt;
+&lt;h3&gt;iPhone and iPad&lt;/h3&gt;
+&lt;p&gt;Stopped partway through the first minute? The details page now shows your resume position in seconds.&lt;/p&gt;
+&lt;h3&gt;Apple TV&lt;/h3&gt;
+&lt;p&gt;ReelFin can prepare playback as soon as you highlight a title. The video cache adapts to the free space on your Apple TV.&lt;/p&gt;
+&lt;h3&gt;Getting started&lt;/h3&gt;
+&lt;p&gt;A new guide in English and French walks you through connecting to your Jellyfin server and playing your first video.&lt;/p&gt;
+</description>
+    </item>
+    <item>
+      <title>ReelFin 1.0.4 · Take your library offline</title>
+      <link>https://reelfin.flowly.ovh/updates/#v1-0-4</link>
+      <guid>https://reelfin.flowly.ovh/updates/#v1-0-4</guid>
+      <description>&lt;p class="lead"&gt;Download compatible films and episodes on iPhone and iPad before you leave. ReelFin sends your progress back to Jellyfin when you reconnect.&lt;/p&gt;
+&lt;h3&gt;Playback and formats&lt;/h3&gt;
+&lt;p&gt;Keep the original quality or choose a 1080p, 720p or 480p conversion when available. Technical information on the details page covers video, audio tracks and subtitles.&lt;/p&gt;
+&lt;p&gt;Playback is more reliable for a wider range of MKV, HDR and Dolby Vision files, with improvements for DTS, TrueHD and FLAC audio and forced subtitles.&lt;/p&gt;
+&lt;h3&gt;Personal settings&lt;/h3&gt;
+&lt;p&gt;On iPhone and iPad, choose whether to play the next episode or skip the intro automatically. On Apple TV, customise your Home sections and default video quality.&lt;/p&gt;
+</description>
+    </item>
+  </channel>
+</rss>

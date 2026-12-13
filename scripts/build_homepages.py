@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Render the two static marketing pages; no build service or dependencies needed."""
+"""Render the static marketing pages and release history; no build service or dependencies needed."""
 from pathlib import Path
 import json
+from build_updates import render_updates, LABELS
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://flovflo.github.io/reelfin-site/'
+BASE = 'https://reelfin.flowly.ovh/'
 STORE = 'https://apps.apple.com/app/reelfin/id6762079357'
 DOWNLOAD = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 6v25m-9-9 9 9 9-9M10 32v9h28v-9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICONS = {
@@ -169,9 +170,30 @@ def screen_overlay(prefix, name, kind, css):
  srcset=', '.join(f"{prefix}assets/media/devices/{v['file']} {v['width']}w" for v in variants)
  return f'<img class="story__screen {css}" data-story-src="{prefix}assets/media/devices/{variants[0]["file"]}" data-story-srcset="{srcset}" sizes="{MEDIA_SIZES[kind]}" width="{item["width"]}" height="{item["height"]}" alt="" aria-hidden="true" hidden>'
 
+def chrome(lang, c, p, updates=False):
+ home='../' if updates else ''
+ path='updates/' if updates else 'index.html'
+ current=' aria-current="page"' if updates else ''
+ updates_link=f'<a href="{home}updates/"{current}>{LABELS[lang]["nav"]}</a>'
+ brand=f'<span class="brand__mark" aria-hidden="true"><img src="{p}assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span>'
+ links=f'''<a href="{home}#story">{c['app']}</a><a href="{home}#duo">iPhone Duo</a><a href="{home}#tvos">Apple TV</a>{updates_link}<a href="{home}#faq">{c['faq']}</a>'''
+ header=f'''  <a class="skip-link" href="#main-content">{c['skip']}</a>
+  <header class="site-header site-header--marketing">
+    <div class="site-header__inner">
+      <a class="brand" href="{home}#top" aria-label="ReelFin">{brand}</a>
+      <nav class="site-nav" aria-label="{c['nav']}">{links}</nav>
+      <nav class="language-switch" aria-label="{'Language' if lang=='en' else 'Langue'}"><a href="{p}{path}" lang="en" hreflang="en" {'aria-current="page"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{p}fr/{path}" lang="fr" hreflang="fr" {'aria-current="page"' if lang=='fr' else ''}>FR</a></nav>
+      <a class="button button--primary site-header__cta" href="{STORE}">App Store <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="{c['menu']}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="{c['nav']}" hidden>{links}<a href="{STORE}">{c['download']} ↗</a></nav>
+  </header>'''
+ footer=f'''  <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="{home}#top">{brand}</a><p>{c['footer']}</p><p class="site-footer__credit">{c['applecredit']}</p></div><nav class="site-footer__links" aria-label="{'Footer' if lang=='en' else 'Pied de page'}">{updates_link}<a href="{p}support.html">{c['support']}</a><a href="{p}privacy.html">{c['privacy']}</a><a href="{p}terms.html">{c['terms']}</a></nav></footer>'''
+ return header,footer
+
 def render(lang, c):
  p=c['prefix']
- brand=f'<span class="brand__mark" aria-hidden="true"><img src="{p}assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span>'
+ header,footer=chrome(lang,c,p)
  cta=f'<a class="button button--primary" href="{STORE}"><span>{c["download"]}</span><span class="arrow" aria-hidden="true">↗</span></a>'
  story_nav=''.join(f'<a href="#story-{key}" data-story-link="{i}"><span>0{i+1}</span>{label}</a>' for i,(key,label,heading,body) in enumerate(c['storychapters']))
  story_chapters=''
@@ -188,6 +210,7 @@ def render(lang, c):
   <meta name="description" content="{c['description']}">
   <meta name="theme-color" content="#101113">
   <meta name="apple-itunes-app" content="app-id=6762079357">
+  <link rel="alternate" type="application/rss+xml" href="updates/feed.xml" title="ReelFin · {LABELS[lang]['nav']}">
   <link rel="canonical" href="{BASE}{'' if lang=='en' else 'fr/'}">
   <link rel="alternate" hreflang="en" href="{BASE}">
   <link rel="alternate" hreflang="fr" href="{BASE}fr/">
@@ -203,22 +226,12 @@ def render(lang, c):
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{p}assets/media/NEW/reelfin-mark.png">
-  <link rel="stylesheet" href="{p}assets/site.css?v=cinema-19">
+  <link rel="stylesheet" href="{p}assets/site.css?v=cinema-20">
   <script defer src="{p}assets/site.js?v=cinema-19"></script>
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'MobileApplication','name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">{c['skip']}</a>
-  <header class="site-header site-header--marketing">
-    <div class="site-header__inner">
-      <a class="brand" href="#top" aria-label="ReelFin">{brand}</a>
-      <nav class="site-nav" aria-label="{c['nav']}"><a href="#story">{c['app']}</a><a href="#duo">iPhone Duo</a><a href="#tvos">Apple TV</a><a href="#faq">{c['faq']}</a></nav>
-      <nav class="language-switch" aria-label="{'Language' if lang=='en' else 'Langue'}"><a href="{p}index.html" lang="en" hreflang="en" {'aria-current="page"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{p}fr/index.html" lang="fr" hreflang="fr" {'aria-current="page"' if lang=='fr' else ''}>FR</a></nav>
-      <a class="button button--primary site-header__cta" href="{STORE}">App Store <span class="arrow" aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="{c['menu']}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
-    </div>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="{c['nav']}" hidden><a href="#story">{c['app']}</a><a href="#duo">iPhone Duo</a><a href="#tvos">Apple TV</a><a href="#faq">{c['faq']}</a><a href="{STORE}">{c['download']} ↗</a></nav>
-  </header>
+{header}
   <main id="main-content">
     <section class="hero container" id="top" aria-labelledby="hero-title">
       <div class="hero__mosaic">
@@ -282,12 +295,16 @@ def render(lang, c):
     <section class="section container faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">{c['faqtitle']}</h2><div>{questions}</div></section>
     <section class="final-cta container" id="support" aria-labelledby="download-title"><div class="cta-emblem" aria-hidden="true"><img src="{p}assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></div><h2 id="download-title">{c['closing']}</h2>{cta}<p>{c['closingbody']}</p><div class="final-cta__support"><a href="{p}support.html">{c['support']} ↗</a><a href="https://testflight.apple.com/join/TkVVXmU2">{c['beta']} ↗</a></div></section>
   </main>
-  <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="#top">{brand}</a><p>{c['footer']}</p><p class="site-footer__credit">{c['applecredit']}</p></div><nav class="site-footer__links" aria-label="{'Footer' if lang=='en' else 'Pied de page'}"><a href="{p}support.html">{c['support']}</a><a href="{p}privacy.html">{c['privacy']}</a><a href="{p}terms.html">{c['terms']}</a></nav></footer>
+{footer}
 </body>
 </html>
 '''
  target=ROOT/c['path']; target.parent.mkdir(parents=True,exist_ok=True); target.write_text(page)
 
 if __name__=='__main__':
- for lang,copy in COPY.items(): render(lang,copy)
- print('Rendered index.html and fr/index.html')
+ releases=json.loads((ROOT/'scripts/updates.json').read_text(encoding='utf-8'))
+ for lang,copy in COPY.items():
+  render(lang,copy)
+  prefix='../'+copy['prefix']
+  render_updates(ROOT,BASE,lang,prefix,releases,*chrome(lang,copy,prefix,updates=True))
+ print('Rendered homepages, release notes and RSS feeds in English and French')

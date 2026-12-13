@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Nouveautés · ReelFin</title>
+    <link>https://reelfin.flowly.ovh/fr/updates/</link>
+    <language>fr</language>
+    <description>Retrouvez les nouveautés et les correctifs de chaque version de ReelFin sur iPhone, iPad et Apple TV.</description>
+    <atom:link href="https://reelfin.flowly.ovh/fr/updates/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ReelFin 1.0.6 · Plus de place pour le film</title>
+      <link>https://reelfin.flowly.ovh/fr/updates/#v1-0-6</link>
+      <guid>https://reelfin.flowly.ovh/fr/updates/#v1-0-6</guid>
+      <description>&lt;p&gt;Soumise à Apple le 13 décembre 2026&lt;/p&gt;&lt;p class="lead"&gt;Changer de langue au milieu d’une scène, vérifier la qualité ou programmer l’arrêt de la lecture… Les commandes de ReelFin se font plus discrètes et les réglages s’ouvrent directement dans le lecteur.&lt;/p&gt;
+&lt;h3&gt;iPhone et iPad&lt;/h3&gt;
+&lt;p&gt;Les menus en Liquid Glass s’ouvrent près du bouton que vous touchez. Le menu des réglages indique la vitesse de lecture, la qualité et le temps restant avant l’arrêt automatique.&lt;/p&gt;
+&lt;p&gt;L’audio et les sous-titres gardent leurs propres raccourcis. À l’ouverture d’une longue liste, la piste active est déjà visible.&lt;/p&gt;
+&lt;p&gt;Sur les vidéos compatibles, le mode Image dans l’image permet de continuer à regarder en ouvrant une autre app. Le zoom et le retour au format d’origine restent accessibles en haut de l’écran.&lt;/p&gt;
+&lt;h3&gt;Apple TV&lt;/h3&gt;
+&lt;p&gt;L’heure de fin estimée s’ajuste à la vitesse de lecture. À côté du titre, vous retrouvez les formats du fichier, comme la 4K, le HDR10+ et le Dolby Vision.&lt;/p&gt;
+&lt;p&gt;Le menu Qualité sépare le fichier d’origine, le mode automatique et les conversions. Les débits sont alignés pour faciliter la comparaison.&lt;/p&gt;
+&lt;p&gt;Un seul cadre suit les mouvements de la télécommande. La coche reste sur la qualité utilisée. La touche Retour vous ramène au réglage que vous venez de consulter.&lt;/p&gt;
+&lt;h3&gt;Lecture et cache&lt;/h3&gt;
+&lt;p&gt;Sur les vidéos compatibles, la barre de lecture distingue la partie déjà lue en blanc et les passages chargés en gris clair. Après un saut, les portions encore à charger restent visibles entre les deux.&lt;/p&gt;
+&lt;p&gt;ReelFin vérifie ces informations uniquement lorsque la barre est affichée. Si vous fermez la fenêtre Image dans l’image alors que l’app est en arrière-plan, le préchargement se suspend.&lt;/p&gt;
+&lt;h3&gt;Réglages iCloud&lt;/h3&gt;
+&lt;p&gt;Quand vous réactivez la synchronisation, ReelFin vérifie d’abord les réglages plus récents dans iCloud. Les préférences de langue et de qualité s’appliquent à la prochaine lecture sans interrompre la vidéo en cours.&lt;/p&gt;
+&lt;p&gt;La synchronisation de l’écran d’accueil, de la taille des sous-titres et des préférences de téléchargement est plus fiable entre appareils. Si iCloud est indisponible, ReelFin vous le signale.&lt;/p&gt;
+</description>
+    </item>
+    <item>
+      <title>ReelFin 1.0.5 · Reprendre au bon moment</title>
+      <link>https://reelfin.flowly.ovh/fr/updates/#v1-0-5</link>
+      <guid>https://reelfin.flowly.ovh/fr/updates/#v1-0-5</guid>
+      <description>&lt;p class="lead"&gt;ReelFin réutilise les passages déjà chargés pour réduire l’attente quand vous reprenez un film ou revenez à une scène.&lt;/p&gt;
+&lt;h3&gt;iPhone et iPad&lt;/h3&gt;
+&lt;p&gt;Vous avez arrêté un épisode pendant la première minute ? La fiche indique désormais votre position à la seconde près.&lt;/p&gt;
+&lt;h3&gt;Apple TV&lt;/h3&gt;
+&lt;p&gt;Dès que vous sélectionnez un titre, ReelFin peut préparer la reprise. La taille du cache vidéo s’adapte à l’espace libre sur votre Apple TV.&lt;/p&gt;
+&lt;h3&gt;Premiers pas&lt;/h3&gt;
+&lt;p&gt;Un nouveau guide en français et en anglais vous accompagne de la connexion à votre serveur Jellyfin jusqu’à la première lecture.&lt;/p&gt;
+</description>
+    </item>
+    <item>
+      <title>ReelFin 1.0.4 · Votre médiathèque hors connexion</title>
+      <link>https://reelfin.flowly.ovh/fr/updates/#v1-0-4</link>
+      <guid>https://reelfin.flowly.ovh/fr/updates/#v1-0-4</guid>
+      <description>&lt;p class="lead"&gt;Sur iPhone et iPad, téléchargez les films et épisodes compatibles avant de partir. ReelFin transmet votre progression à Jellyfin dès que le réseau revient.&lt;/p&gt;
+&lt;h3&gt;Lecture et formats&lt;/h3&gt;
+&lt;p&gt;Choisissez la qualité d’origine ou une conversion en 1080p, 720p ou 480p selon le fichier. La section Infos techniques détaille la vidéo, les pistes audio et les sous-titres.&lt;/p&gt;
+&lt;p&gt;La lecture de certains fichiers MKV, HDR et Dolby Vision a été améliorée, ainsi que la prise en charge des pistes DTS, TrueHD et FLAC et des sous-titres forcés.&lt;/p&gt;
+&lt;h3&gt;À chacun ses réglages&lt;/h3&gt;
+&lt;p&gt;Sur iPhone et iPad, configurez l’enchaînement des épisodes et le saut automatique du générique. Sur Apple TV, personnalisez les sections de l’accueil et la qualité par défaut.&lt;/p&gt;
+</description>
+    </item>
+  </channel>
+</rss>
