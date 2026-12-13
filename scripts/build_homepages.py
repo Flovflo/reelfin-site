@@ -19,7 +19,7 @@ COPY = {
  'skip':'Skip to content', 'nav':'Primary navigation', 'app':'The app', 'faq':'FAQ', 'menu':'Open navigation',
  'path':'index.html', 'prefix':'', 'title':'ReelFin — Jellyfin player for iPhone, iPad and Apple TV',
  'description':'Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.',
- 'tagline':'Jellyfin, full screen.', 'burst':'Replay the ReelFin logo animation',
+ 'tagline':'Jellyfin, full screen.',
  'intro':'Watch films and shows from your Jellyfin server with native playback on iPhone, iPad and Apple TV.',
  'download':'Download', 'downloadfull':'Download on the App Store', 'preview':'View player',
  'tour':'Inside ReelFin', 'credit':'Demo library · Content not included',
@@ -61,7 +61,7 @@ COPY = {
  'skip':'Aller au contenu', 'nav':'Navigation principale', 'app':'L’app', 'faq':'FAQ', 'menu':'Ouvrir la navigation',
  'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin — Le lecteur Jellyfin pour iPhone, iPad et Apple TV',
  'description':'Retrouvez les films et séries de votre serveur Jellyfin sur iPhone, iPad et Apple TV. Lecture native, reprise entre appareils et téléchargements sur mobile.',
- 'tagline':'Jellyfin, plein écran.', 'burst':'Rejouer l’animation du logo ReelFin',
+ 'tagline':'Jellyfin, plein écran.',
  'intro':'Vos films et séries en lecture native sur iPhone, iPad et Apple TV, depuis votre serveur Jellyfin.',
  'download':'Télécharger', 'downloadfull':'Télécharger sur l’App Store', 'preview':'Voir le lecteur',
  'tour':'L’app en images', 'credit':'Médiathèque de démonstration · Contenus non inclus',
@@ -171,21 +171,19 @@ def render(lang, c):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{p}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{p}assets/site.css?v=cinema-21">
-  <link rel="stylesheet" href="{p}assets/home.css?v=2">
-  <script defer src="{p}assets/emblem.js?v=1"></script>
+  <link rel="stylesheet" href="{p}assets/home.css?v=3">
+  <script defer src="{p}assets/emblem.js?v=2"></script>
   <script defer src="{p}assets/site.js?v=cinema-21"></script>
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'MobileApplication','name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
 </head>
 <body class="home">
 {header}
+  <canvas class="dust" aria-hidden="true"></canvas>
   <main id="main-content">
     <section class="premiere" id="top" aria-labelledby="headline">
       <div class="container masthead">
         <div class="emblem-stage">
-          <button type="button" class="emblem" disabled aria-label="{c['burst']}">
-            <img src="{media}reelfin.webp" width="1024" height="1024" alt="" fetchpriority="high">
-          </button>
-          <canvas aria-hidden="true"></canvas>
+          <img class="emblem" src="{media}reelfin.webp" width="1024" height="1024" alt="" fetchpriority="high">
         </div>
         <div class="introduction">
         <h1 id="headline">ReelFin<em>{c['tagline']}</em></h1>
@@ -236,7 +234,9 @@ def render(lang, c):
       <div class="platform platform--future"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['mac']}</svg><h3>Mac</h3><p>{c['future']}</p></div>
     </section>
     <section class="section container faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">{c['faqtitle']}</h2><div>{questions}</div></section>
-    <section class="final-cta container" id="support" aria-labelledby="download-title"><h2 id="download-title">{c['closing']}</h2>{cta}<p>{c['closingbody']}</p><div class="final-cta__support"><a href="{p}support.html">{c['support']} ↗</a><a href="https://testflight.apple.com/join/TkVVXmU2">{c['beta']} ↗</a></div></section>
+    <section class="final-cta container" id="support" aria-labelledby="download-title">
+      <img class="closing-emblem" src="{media}reelfin.webp" width="1024" height="1024" alt="">
+      <h2 id="download-title">{c['closing']}</h2>{cta}<p>{c['closingbody']}</p><div class="final-cta__support"><a href="{p}support.html">{c['support']} ↗</a><a href="https://testflight.apple.com/join/TkVVXmU2">{c['beta']} ↗</a></div></section>
   </main>
 {footer}
 </body>
