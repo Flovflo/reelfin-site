@@ -35,10 +35,11 @@ numbers stable because their anchors are also RSS item identifiers.
 ## Product media
 
 The homepages use the fictional library supplied with the ReelFin demo.
-`assets/media/home/` holds the La Traque backdrop, four gallery covers,
-localised app captures and two 1200 × 630 social previews. Keep the wide
-backdrop and the portrait covers uncropped in the source files. The layout in
-`assets/home.css` sets the focal point for each screen size.
+`assets/media/home/` holds the transparent ReelFin emblem, four gallery covers,
+localised app captures and two 1200 × 630 social previews. Keep the gallery
+covers uncropped. The layout in `assets/home.css` sets their focal points.
+`assets/emblem.js` samples the app icon to animate its two rings. The static
+logo remains visible without JavaScript and with reduced motion enabled.
 
 Each gallery cover links to a real application screenshot. The optional dialog
 adds captions, arrow keys and swipe navigation. The player screenshots come
@@ -50,6 +51,7 @@ files in sync, and use only the demo library for public screenshots.
 ```bash
 python3 scripts/build_homepages.py
 node --check assets/site.js
+node --check assets/emblem.js
 git diff --check
 ```
 
