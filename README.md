@@ -20,6 +20,18 @@ analytics scripts or cookie storage on the marketing site.
 The shared CSS also styles the existing support, privacy and terms pages. Their
 policy and support wording is maintained directly in those HTML files.
 
+## Release notes
+
+Add the newest version first in `scripts/updates.json`. Provide both languages,
+including the title, introduction and sections. Use the optional status line
+for a verified milestone. Check availability for both platforms before announcing
+a release. App Store Connect does not update the site automatically.
+
+Run `python3 scripts/build_homepages.py` and preview `/updates/` and
+`/fr/updates/` locally. Check the version links and each page’s `feed.xml`.
+Commit the JSON file and the regenerated HTML and XML together. Keep version
+numbers stable because their anchors are also RSS item identifiers.
+
 ## Product media
 
 `assets/media/cinema/` contains web-optimised native ReelFin captures and fictional
@@ -56,8 +68,8 @@ and keep all local asset and App Store links working.
 GitHub Pages uses `.github/workflows/deploy-site.yml`. A push to `main` deploys the
 site. Creating a local preview does not publish anything.
 
-- Marketing: `https://flovflo.github.io/reelfin-site/`
-- French: `https://flovflo.github.io/reelfin-site/fr/`
-- Privacy: `https://flovflo.github.io/reelfin-site/privacy.html`
-- Support: `https://flovflo.github.io/reelfin-site/support.html`
-- Terms: `https://flovflo.github.io/reelfin-site/terms.html`
+- Marketing: `https://reelfin.flowly.ovh/`
+- French: `https://reelfin.flowly.ovh/fr/`
+- Privacy: `https://reelfin.flowly.ovh/privacy.html`
+- Support: `https://reelfin.flowly.ovh/support.html`
+- Terms: `https://reelfin.flowly.ovh/terms.html`
