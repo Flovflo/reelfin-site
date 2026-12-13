@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReelFin — Your cinema. Your way.</title>
-  <meta name="description" content="Your Jellyfin library on iPhone, iPad and Apple TV. Resume your favourites, explore your collection and take compatible downloads with you. Native. Independent. Yours.">
+  <title>ReelFin — Jellyfin player for iPhone, iPad and Apple TV</title>
+  <meta name="description" content="Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.">
   <meta name="theme-color" content="#101113">
   <meta name="apple-itunes-app" content="app-id=6762079357">
   <link rel="alternate" type="application/rss+xml" href="updates/feed.xml" title="ReelFin · Updates">
@@ -13,21 +13,22 @@
   <link rel="alternate" hreflang="fr" href="https://reelfin.flowly.ovh/fr/">
   <link rel="alternate" hreflang="x-default" href="https://reelfin.flowly.ovh/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ReelFin — Your cinema. Your way.">
-  <meta property="og:description" content="Your Jellyfin library on iPhone, iPad and Apple TV. Resume your favourites, explore your collection and take compatible downloads with you. Native. Independent. Yours.">
+  <meta property="og:title" content="ReelFin — Jellyfin player for iPhone, iPad and Apple TV">
+  <meta property="og:description" content="Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.">
   <meta property="og:url" content="https://reelfin.flowly.ovh/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://reelfin.flowly.ovh/assets/media/cinema/social-en.jpg">
-  <meta property="og:image:alt" content="ReelFin — Your cinema. Your way.">
+  <meta property="og:image" content="https://reelfin.flowly.ovh/assets/media/home/social-en.jpg">
+  <meta property="og:image:alt" content="ReelFin — Jellyfin player for iPhone, iPad and Apple TV">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/media/NEW/reelfin-mark.png">
-  <link rel="stylesheet" href="assets/site.css?v=cinema-20">
-  <script defer src="assets/site.js?v=cinema-19"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "ReelFin", "operatingSystem": "iOS 26+, iPadOS 26+, tvOS 26+", "applicationCategory": "EntertainmentApplication", "description": "Your Jellyfin library on iPhone, iPad and Apple TV. Resume your favourites, explore your collection and take compatible downloads with you. Native. Independent. Yours.", "url": "https://reelfin.flowly.ovh/", "downloadUrl": "https://apps.apple.com/app/reelfin/id6762079357", "author": {"@type": "Person", "name": "Florian Taffin"}}</script>
+  <link rel="stylesheet" href="assets/site.css?v=cinema-21">
+  <link rel="stylesheet" href="assets/home.css?v=1">
+  <script defer src="assets/site.js?v=cinema-21"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "ReelFin", "operatingSystem": "iOS 26+, iPadOS 26+, tvOS 26+", "applicationCategory": "EntertainmentApplication", "description": "Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.", "url": "https://reelfin.flowly.ovh/", "downloadUrl": "https://apps.apple.com/app/reelfin/id6762079357", "author": {"@type": "Person", "name": "Florian Taffin"}}</script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header site-header--marketing">
     <div class="site-header__inner">
@@ -40,72 +41,74 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Primary navigation" hidden><a href="#story">The app</a><a href="#duo">iPhone Duo</a><a href="#tvos">Apple TV</a><a href="updates/">Updates</a><a href="#faq">FAQ</a><a href="https://apps.apple.com/app/reelfin/id6762079357">Download on the App Store ↗</a></nav>
   </header>
   <main id="main-content">
-    <section class="hero container" id="top" aria-labelledby="hero-title">
-      <div class="hero__mosaic">
-        <div class="mosaic__tile mosaic__phone">
-          <p class="mosaic__statement">Your server.<br>Your library.</p>
-          <figure class="device-artwork"><img src="assets/media/devices/iphone-home-450.webp" srcset="assets/media/devices/iphone-home-450.webp 450w, assets/media/devices/iphone-home.webp 900w" sizes="(max-width: 760px) 190px, 240px" alt="ReelFin on iPhone, with Continue Watching and films from a fictional demonstration library." width="900" height="1837" fetchpriority="high" decoding="async"></figure>
-        </div>
-        <figure class="mosaic__tile mosaic__screen">
-          <figcaption>Mac · In development</figcaption>
-          <div class="native-mac-preview"><img src="assets/media/devices/mac-home-480.webp" srcset="assets/media/devices/mac-home-480.webp 480w, assets/media/devices/mac-home-640.webp 640w, assets/media/devices/mac-home-960.webp 960w, assets/media/devices/mac-home.webp 1600w" sizes="(max-width: 599px) 320px, (max-width: 1099px) 55vw, 600px" alt="Native ReelFin Home preview on Mac, in development, with a fictional demonstration library." width="1600" height="1150" fetchpriority="high" decoding="async"></div>
-        </figure>
-        <div class="mosaic__tile mosaic__brand">
-          <div class="hero-emblem" aria-hidden="true"><img src="assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></div>
-          <div class="mosaic__brand-copy"><h1 id="hero-title">ReelFin</h1><p>A native client for your Jellyfin.</p><p class="hero__platforms">iPhone · iPad · Apple TV</p></div>
-        </div>
-        <div class="mosaic__tile mosaic__duo">
-          <figure class="device-artwork"><img src="assets/media/devices/duo-closed-series-450.webp" srcset="assets/media/devices/duo-closed-series-450.webp 450w, assets/media/devices/duo-closed-series.webp 900w" sizes="(max-width: 760px) 51vw, 382px" alt="Native ReelFin demonstration series detail and Resume action on the iPhone Duo outer screen, with the device closed." width="900" height="1255" fetchpriority="high" decoding="async"></figure>
-          <a href="#duo">Made for iPhone Duo <span aria-hidden="true">↓</span></a>
-        </div>
-        <article class="mosaic__tile mosaic__direct"><h2>Native playback.<br>Your original file.</h2><p>Direct Play when the file and device support it.</p></article>
-        <article class="mosaic__tile mosaic__server"><h2>Your media.<br>Your Jellyfin.</h2><p>Connect your own server. No catalogue included.</p></article>
-      </div>
-      <p class="image-credit">Demonstration library · Fictional artwork · Movies and shows not included</p>
-    </section>
-    <section class="section container product-story" id="story" aria-labelledby="story-title">
-      <div class="section-heading"><h2 id="story-title">One library.<br>Across your screens.</h2><p>Your library, one screen at a time. Scroll through ReelFin.</p></div>
-      <nav class="story__nav" aria-label="Explore the app"><a href="#story-library" data-story-link="0"><span>01</span>Library</a><a href="#story-series" data-story-link="1"><span>02</span>Series</a><a href="#story-resume" data-story-link="2"><span>03</span>Resume</a></nav>
-      <div class="story__layout">
-        <div class="story__stage">
-          <div class="story__devices">
-            <figure class="story__tv device-artwork"><img src="assets/media/devices/tv-home-640.webp" srcset="assets/media/devices/tv-home-640.webp 640w, assets/media/devices/tv-home-1100.webp 1100w, assets/media/devices/tv-home.webp 2200w" sizes="(min-width: 1100px) 52vw, 100vw" alt="ReelFin on Apple TV, using a fictional demonstration library." width="2200" height="1256" loading="lazy" decoding="async"><img class="story__screen story__screen--tv" data-story-src="assets/media/devices/tv-series-screen-640.webp" data-story-srcset="assets/media/devices/tv-series-screen-640.webp 640w, assets/media/devices/tv-series-screen-1100.webp 1100w, assets/media/devices/tv-series-screen.webp 2200w" sizes="(min-width: 1100px) 52vw, 100vw" width="2200" height="1256" alt="" aria-hidden="true" hidden></figure>
-            <figure class="story__phone device-artwork"><img src="assets/media/devices/iphone-home-450.webp" srcset="assets/media/devices/iphone-home-450.webp 450w, assets/media/devices/iphone-home.webp 900w" sizes="(min-width: 1100px) 15vw, 190px" alt="ReelFin on iPhone, using a fictional demonstration library." width="900" height="1837" loading="lazy" decoding="async"><img class="story__screen story__screen--phone" data-story-src="assets/media/devices/iphone-series-screen-450.webp" data-story-srcset="assets/media/devices/iphone-series-screen-450.webp 450w, assets/media/devices/iphone-series-screen.webp 900w" sizes="(min-width: 1100px) 15vw, 190px" width="900" height="1837" alt="" aria-hidden="true" hidden></figure>
-          </div>
-          <div class="story__position" aria-hidden="true"><span class="story__position-line"></span><span class="story__counter">01 / 03</span></div>
-          <p class="image-credit">Demonstration library · Fictional artwork · Movies and shows not included</p>
-        </div>
-        <div class="story__chapters"><article class="story__chapter" id="story-library"><div class="story__chapter-copy"><span class="story__number">01</span><h3>Your server.<br>Your cinema.</h3><p>Find your library rows and Continue Watching on Apple TV. Your own Jellyfin server supplies the collection.</p></div><figure class="story__chapter-visual story__chapter-visual--tv device-artwork"><img src="assets/media/devices/tv-home-640.webp" srcset="assets/media/devices/tv-home-640.webp 640w, assets/media/devices/tv-home-1100.webp 1100w, assets/media/devices/tv-home.webp 2200w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 78vw, 930px" alt="ReelFin Apple TV home screen, using a fictional demonstration library." width="2200" height="1256" loading="lazy" decoding="async"></figure></article><article class="story__chapter" id="story-series"><div class="story__chapter-copy"><span class="story__number">02</span><h3>Find<br>your series.</h3><p>Its episodes and your progress, in a detail page made for the big screen.</p></div><figure class="story__chapter-visual story__chapter-visual--tv device-artwork"><img src="assets/media/devices/tv-series-640.webp" srcset="assets/media/devices/tv-series-640.webp 640w, assets/media/devices/tv-series-1100.webp 1100w, assets/media/devices/tv-series.webp 2200w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 78vw, 930px" alt="ReelFin on Apple TV, using a fictional demonstration library." width="2200" height="1256" loading="lazy" decoding="async"></figure></article><article class="story__chapter" id="story-resume"><div class="story__chapter-copy"><span class="story__number">03</span><h3>The next episode.<br>On iPhone.</h3><p>Find the episode you were watching and pick up where you left off.</p></div><figure class="story__chapter-visual story__chapter-visual--iphone device-artwork"><img src="assets/media/devices/iphone-series-450.webp" srcset="assets/media/devices/iphone-series-450.webp 450w, assets/media/devices/iphone-series.webp 900w" sizes="(max-width: 760px) 190px, 240px" alt="ReelFin on iPhone shows a fictional series, episode progress and the Resume action." width="900" height="1837" loading="lazy" decoding="async"></figure></article></div>
+    <section class="premiere" id="top" aria-labelledby="headline">
+      <img class="backdrop" src="assets/media/home/la-traque.webp" width="1672" height="941" fetchpriority="high" alt="">
+      <div class="container introduction">
+        <h1 id="headline">Jellyfin,<em>full screen.</em></h1>
+        <p>Watch films and shows from your server with ReelFin, a native player for iPhone, iPad and Apple TV.</p>
+        <div class="actions"><a class="button button--primary" href="https://apps.apple.com/app/reelfin/id6762079357" aria-label="Download on the App Store"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 6v25m-9-9 9 9 9-9M10 32v9h28v-9" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a><a class="button preview" href="assets/media/releases/106-en-transport.jpg" data-player><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q1.6 1 0 2L6 18q-2 1-2-1Z"/></svg>View player</a></div>
       </div>
     </section>
-    <section class="section container duo" id="duo" aria-labelledby="duo-title">
-      <div class="section-heading"><h2 id="duo-title">Made for<br><span class="muted">iPhone Duo.</span></h2><p>Your library on the big inner screen.<br>Your next episode on the outer screen.</p></div>
-      <div class="duo-stage">
-        <figure class="duo-stage__open"><div class="device-artwork"><img src="assets/media/devices/duo-open-home-640.webp" srcset="assets/media/devices/duo-open-home-640.webp 640w, assets/media/devices/duo-open-home-900.webp 900w, assets/media/devices/duo-open-home.webp 1800w" sizes="(max-width: 760px) 100vw, 750px" alt="Native ReelFin demonstration Home on the large inner screen of iPhone Duo, with the device open." width="1800" height="1308" loading="lazy" decoding="async"></div><figcaption>Open · Your library</figcaption></figure>
-        <figure class="duo-stage__closed"><div class="device-artwork"><img src="assets/media/devices/duo-closed-series-450.webp" srcset="assets/media/devices/duo-closed-series-450.webp 450w, assets/media/devices/duo-closed-series.webp 900w" sizes="(max-width: 760px) 51vw, 382px" alt="Native ReelFin demonstration series detail and Resume action on the iPhone Duo outer screen, with the device closed." width="900" height="1255" loading="lazy" decoding="async"></div><figcaption>Closed · Resume your series</figcaption></figure>
+    <section class="container scenes" id="story" aria-labelledby="tour">
+      <h2 id="tour">Inside ReelFin</h2>
+      <div class="reel"><a class="scene scene--player" id="story-player" href="assets/media/releases/106-en-transport.jpg" data-caption="Tap the screen while watching to bring up the controls and skip ten seconds in either direction." data-device="iPhone">
+          <img src="assets/media/home/orbit.webp" alt="">
+          <span>Player<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </a><a class="scene scene--series" id="story-series" href="assets/media/home/series-en.webp" data-caption="The Resume button on a series page shows which season and episode you were watching." data-device="Apple TV">
+          <img src="assets/media/home/ciao-luca.webp" alt="">
+          <span>Series<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </a><a class="scene scene--resume" id="story-resume" href="assets/media/releases/105-en-resume.jpg" data-caption="The film details show the position saved on your Jellyfin server." data-device="iPhone">
+          <img src="assets/media/home/parallax.webp" alt="">
+          <span>Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </a><a class="scene scene--library" id="story-library" href="assets/media/home/ipad-en.webp" data-caption="Browse episodes by season just below the series synopsis." data-device="iPad">
+          <img src="assets/media/home/bal.webp" alt="">
+          <span>Episodes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </a></div>
+      <p class="credit">Demo library · Content not included</p>
+    </section>
+    <section class="container feature-player" id="player">
+      <div><p class="eyebrow">The player · 1.0.6</p>
+        <h2>Controls within reach.</h2><p>Change playback speed, switch audio tracks or set a sleep timer without leaving the film.</p>
+        <a class="notes" href="updates/#v1-0-6">Explore version 1.0.6 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </div>
-      <p class="image-credit">iPhone Duo open and closed · Demonstration library · Content not included</p>
-      <div class="tv-benefits"><article><h3>Room for your library.</h3><p>Open iPhone Duo to browse your Home and library rows on the larger inner screen.</p></article><article><h3>Navigation within reach.</h3><p>Main sections and back controls stay accessible, with layouts that respect the screen’s usable space.</p></article><article><h3>Back to your episode.</h3><p>Open a series and find the episode you were watching, with your progress ready to resume.</p></article></div>
+      <a class="capture" href="assets/media/releases/106-en-menu.jpg" aria-label="Enlarge · ReelFin playback settings on iPhone"><img src="assets/media/releases/106-en-menu.jpg" width="1680" height="774" alt="ReelFin playback settings on iPhone" loading="lazy" decoding="async"></a>
     </section>
-    <section class="download-band container" id="overview" aria-labelledby="downloads-title"><h2 id="downloads-title">Take the next episode.</h2><div><p>Download compatible films and shows on iPhone and iPad. Your library travels with you.</p><p class="download-band__note">Compatible media · iPhone & iPad</p></div></section>
-    <section class="section container tvos" id="tvos" aria-labelledby="tv-title">
-      <div class="section-heading"><h2 id="tv-title">Made for the<br>big screen.</h2><p>A home for your library.<br>Built for the remote.</p></div>
-      <figure class="device-artwork"><img src="assets/media/devices/tv-detail-640.webp" srcset="assets/media/devices/tv-detail-640.webp 640w, assets/media/devices/tv-detail-1100.webp 1100w, assets/media/devices/tv-detail.webp 2200w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 78vw, 930px" alt="ReelFin Apple TV movie detail page, using a fictional demonstration library." width="2200" height="1256" loading="lazy" decoding="async"></figure>
-      <div class="tv-benefits"><article><h3>Remote-first navigation</h3><p>Clear focus, generous artwork and a native experience designed for the couch.</p></article><article><h3>Your audio. Your subtitles.</h3><p>Choose from the tracks available for your title, right where you watch.</p></article><article><h3>Direct Play when compatible</h3><p>Play your original media when the file and device support it. Jellyfin can help when needed.</p></article></div>
+    <div class="container portable">
+      <section id="overview">
+        <p class="eyebrow">iPhone &amp; iPad</p><h2>Watch offline.</h2><p>Download compatible titles on iPhone or iPad. When you reconnect, ReelFin sends your progress back to Jellyfin.</p>
+        <a class="capture" href="assets/media/home/phone-en.webp" aria-label="Enlarge · Home on iPhone with the Continue Watching row"><img src="assets/media/home/phone-en.webp" width="680" height="1477" alt="Home on iPhone with the Continue Watching row" loading="lazy" decoding="async"></a>
+      </section>
+      <section id="duo">
+        <p class="eyebrow">iPhone Duo</p><h2>Open or closed.</h2><p>Browse your library on the large inner display. Close your iPhone Duo and pick up the episode on the outer screen.</p>
+        <a class="capture" href="assets/media/home/duo-en.webp" aria-label="Enlarge · A series page on the outer display of iPhone Duo"><img src="assets/media/home/duo-en.webp" width="800" height="1164" alt="A series page on the outer display of iPhone Duo" loading="lazy" decoding="async"></a>
+      </section>
+    </div>
+    <section class="container tv-feature" id="tvos">
+      <div><p class="eyebrow">Apple TV</p><h2>Settle in with the remote.</h2><p>Continue watching straight from Home. When the file and device are compatible, ReelFin plays the original video without transcoding.</p></div>
+      <a class="capture" href="assets/media/home/tv-en.webp" aria-label="Enlarge · ReelFin Home on Apple TV with films and shows to resume"><img src="assets/media/home/tv-en.webp" width="1660" height="934" alt="ReelFin Home on Apple TV with films and shows to resume" loading="lazy" decoding="async"></a>
     </section>
+    <dialog aria-labelledby="frame-title" class="viewer">
+      <div class="viewer-bar"><h2 id="frame-title"></h2><button class="dismiss" aria-label="Close" autofocus>×</button></div>
+      <div class="stage"></div>
+      <div class="viewer-nav">
+        <button class="previous" aria-label="Previous screenshot">←</button>
+        <p aria-live="polite"></p>
+        <button class="next" aria-label="Next screenshot">→</button>
+      </div>
+    </dialog>
     <section class="compatibility container" aria-label="Supported platforms">
-      <h2>At home.<br>On the move.</h2>
+      <h2>Compatibility</h2>
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="5" width="20" height="31" rx="3"/><path d="M12 31h6"/><rect x="27" y="13" width="12" height="25" rx="2"/></svg><h3>iPhone &amp; iPad</h3><p>iOS / iPadOS 26+</p></div>
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="6" width="36" height="24" rx="3"/><path d="M15 36h12m-6-6v6"/></svg><h3>Apple TV</h3><p>tvOS 26+</p></div>
       <div class="platform platform--future"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="6" width="28" height="23" rx="2"/><path d="m7 29-4 7h36l-4-7M17 33h8"/></svg><h3>Mac</h3><p>In development</p></div>
     </section>
-    <section class="section container faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">A few things<br>to know.</h2><div><details><summary>Do I need a Jellyfin server?</summary><p>Yes. ReelFin is a client for your own Jellyfin server, or a server you are authorised to use. Enter the server address and sign in to your Jellyfin account.</p></details>
-<details><summary>Does ReelFin include movies or shows?</summary><p>No. You bring your library. The screenshots and poster artwork on this page use a fictional demonstration collection; no movies or shows are supplied with the app.</p></details>
+    <section class="section container faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Common questions</h2><div><details><summary>Do I need a Jellyfin server?</summary><p>Yes. ReelFin is a client for your own Jellyfin server, or a server you are authorised to use. Enter the server address and sign in to your Jellyfin account.</p></details>
+<details><summary>Does ReelFin include movies or shows?</summary><p>No. You bring your library. The screenshots and poster artwork on this page use a fictional demonstration collection. No movies or shows are supplied with the app.</p></details>
 <details><summary>Will every file Direct Play?</summary><p>Direct Play depends on the file, codecs, subtitles and device. ReelFin uses native Apple playback, and Jellyfin may remux or transcode a file when it needs help.</p></details>
 <details><summary>Can I watch offline?</summary><p>On iPhone and iPad, you can download compatible titles when your Jellyfin account allows downloads. File compatibility and available storage still apply. Downloads are not available on Apple TV.</p></details>
 <details><summary>How does ReelFin handle privacy?</summary><p>Your session token is stored in Apple Keychain. ReelFin does not sell your personal data or use cross-app tracking. Optional crash diagnostics may be enabled in a production build. <a href="privacy.html">Read the privacy policy</a>.</p></details>
 <details><summary>Is ReelFin available on Mac?</summary><p>A dedicated Mac experience is in development. It is not available for public download yet. ReelFin is currently available for iPhone, iPad and Apple TV.</p></details></div></section>
-    <section class="final-cta container" id="support" aria-labelledby="download-title"><div class="cta-emblem" aria-hidden="true"><img src="assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></div><h2 id="download-title">Press play on<br>your library.</h2><a class="button button--primary" href="https://apps.apple.com/app/reelfin/id6762079357"><span>Download on the App Store</span><span class="arrow" aria-hidden="true">↗</span></a><p>On the App Store. Connect your own Jellyfin server.</p><div class="final-cta__support"><a href="support.html">Support ↗</a><a href="https://testflight.apple.com/join/TkVVXmU2">Join the beta ↗</a></div></section>
+    <section class="final-cta container" id="support" aria-labelledby="download-title"><h2 id="download-title">Your library awaits.</h2><a class="button button--primary" href="https://apps.apple.com/app/reelfin/id6762079357" aria-label="Download on the App Store"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 6v25m-9-9 9 9 9-9M10 32v9h28v-9" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a><p>Requires an account on a Jellyfin server.</p><div class="final-cta__support"><a href="support.html">Support ↗</a><a href="https://testflight.apple.com/join/TkVVXmU2">Join the beta ↗</a></div></section>
   </main>
   <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="#top"><span class="brand__mark" aria-hidden="true"><img src="assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span></a><p>An independent client for your own Jellyfin library. Not affiliated with Jellyfin.</p><p class="site-footer__credit">Apple, Apple TV, iPhone, iPad, Mac, App Store and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries.</p></div><nav class="site-footer__links" aria-label="Footer"><a href="updates/">Updates</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer>
 </body>
