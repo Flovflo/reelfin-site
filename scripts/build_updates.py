@@ -1,6 +1,7 @@
 """Generate bilingual release notes and RSS from one version history."""
 from html import escape
 import xml.etree.ElementTree as ET
+from release_visuals import buffer_diagram, icon, illustration
 
 LABELS = {
     "fr": {
@@ -38,11 +39,18 @@ def render_updates(root, base, lang, prefix, releases, header, footer):
         note = release[lang]
         status = escape(note.get("status", ""))
         links.append(f'<a href="#{anchor}">{version}</a>')
-        sections = ""
-        for heading, paragraphs in note["sections"]:
-            sections += f'<h3>{escape(heading)}</h3>\n'
-            sections += "".join(f'<p>{escape(text)}</p>\n' for text in paragraphs)
-        content = f'<p class="lead">{escape(note["intro"])}</p>\n{sections}'
+        lead = f'<p class="lead">{escape(note["intro"])}</p>'
+        content = lead + illustration(version, prefix, lang)
+        feed_body = lead
+        for index, (heading, paragraphs) in enumerate(note["sections"]):
+            key = release["icons"][index] if "icons" in release else None
+            symbol = icon(key) if key else ""
+            text = "".join(f'<p>{escape(t)}</p>\n' for t in paragraphs)
+            feed_body += f'<h3>{escape(heading)}</h3>{text}'
+            content += f'<section><h3>{symbol}{escape(heading)}</h3>{text}'
+            if key == "buffer":
+                content += buffer_diagram(lang)
+            content += "</section>"
         articles.append(f'''<article id="{anchor}">
           <div class="release-meta"><a href="#{anchor}">Version {version}</a>{status}</div>
           <h2>{escape(note["title"])}</h2>
@@ -51,7 +59,7 @@ def render_updates(root, base, lang, prefix, releases, header, footer):
         ET.SubElement(item, "title").text = f'ReelFin {version} · {note["title"]}'
         ET.SubElement(item, "link").text = url + "#" + anchor
         ET.SubElement(item, "guid").text = url + "#" + anchor
-        ET.SubElement(item, "description").text = (f"<p>{status}</p>" if status else "") + content
+        ET.SubElement(item, "description").text = (f"<p>{status}</p>" if status else "") + feed_body
 
     page = f'''<!doctype html>
 <html lang="{lang}">
@@ -73,7 +81,7 @@ def render_updates(root, base, lang, prefix, releases, header, footer):
   <meta property="og:image" content="{base}assets/media/cinema/social-{lang}.jpg">
   <link rel="icon" type="image/png" href="{prefix}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{prefix}assets/site.css?v=cinema-20">
-  <link rel="stylesheet" href="{prefix}assets/updates.css">
+  <link rel="stylesheet" href="{prefix}assets/updates.css?v=2">
   <script defer src="{prefix}assets/site.js?v=cinema-19"></script>
 </head>
 <body>
