@@ -32,10 +32,10 @@ COPY = {
  ],
  'player':'The player', 'playerTitle':'Controls within reach.',
  'playerBody':'Change playback speed, switch audio tracks or set a sleep timer without leaving the film.',
- 'playerAlt':'ReelFin playback settings on iPhone', 'notes':'Explore version 1.0.6',
+ 'playerAlt':'ReelFin playback settings on iPhone 18 Pro Max', 'notes':'Explore version 1.0.6',
  'downloads':'Watch offline.',
  'downloadsbody':'Download compatible titles on iPhone or iPad. When you reconnect, ReelFin sends your progress back to Jellyfin.',
- 'phonealt':'Home on iPhone with the Continue Watching row',
+ 'phonealt':'Home on iPhone 18 Pro Max with the Continue Watching row',
  'duotitle':'Open or closed.',
  'duobody':'Browse your library on the large inner display. Close your iPhone Duo and pick up the episode on the outer screen.',
  'duoalt':'A series page on the outer display of iPhone Duo',
@@ -74,11 +74,11 @@ COPY = {
  ],
  'player':'Le lecteur', 'playerTitle':'Tout reste à portée de main.',
  'playerBody':'Réglez la vitesse, changez de piste audio ou programmez l’arrêt de la lecture sans quitter le film.',
- 'playerAlt':'Menu des réglages dans le lecteur ReelFin sur iPhone',
+ 'playerAlt':'Menu des réglages dans le lecteur ReelFin sur iPhone 18 Pro Max',
  'notes':'Découvrir la version 1.0.6',
  'downloads':'Même hors connexion.',
  'downloadsbody':'Téléchargez les titres compatibles sur iPhone ou iPad. À votre retour en ligne, ReelFin transmet votre progression à Jellyfin.',
- 'phonealt':'Accueil de ReelFin sur iPhone avec la rangée À suivre',
+ 'phonealt':'Accueil de ReelFin sur iPhone 18 Pro Max avec la rangée À suivre',
  'duotitle':'Ouvert ou fermé.',
  'duobody':'Parcourez votre médiathèque sur le grand écran intérieur. Une fois l’iPhone Duo refermé, retrouvez votre épisode sur l’écran extérieur.',
  'duoalt':'Fiche de série sur l’écran extérieur de l’iPhone Duo',
@@ -142,8 +142,14 @@ def render(lang, c):
           <img src="{media}{art}.webp" alt="">
           <span>{title}{expand}</span>
         </a>'''
- def capture(image,alt,width,height):
-  return f'''<a class="capture" href="{image}" aria-label="{c['enlarge']} · {alt}"><img src="{image}" width="{width}" height="{height}" alt="{alt}" loading="lazy" decoding="async"></a>'''
+ def capture(image,alt,width,height,device=None):
+  preview=image
+  responsive=''
+  if device:
+   base=f"{media}{device}-{lang}"
+   preview=f"{base}-{width}.webp"
+   responsive=f' srcset="{preview} {width}w, {base}-{width*2}.webp {width*2}w" sizes="auto, {width}px"'
+  return f'''<a class="capture" href="{image}" aria-label="{c['enlarge']} · {alt}"><img src="{preview}"{responsive} width="{width}" height="{height}" alt="{alt}" loading="lazy" decoding="async"></a>'''
  questions='\n'.join(f'<details><summary>{q}</summary><p>{a.format(prefix=p)}</p></details>' for q,a in c['questions'])
  page=f'''<!doctype html>
 <html lang="{lang}">
@@ -171,7 +177,7 @@ def render(lang, c):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{p}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{p}assets/site.css?v=cinema-21">
-  <link rel="stylesheet" href="{p}assets/home.css?v=3">
+  <link rel="stylesheet" href="{p}assets/home.css?v=4">
   <script defer src="{p}assets/emblem.js?v=2"></script>
   <script defer src="{p}assets/site.js?v=cinema-21"></script>
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'MobileApplication','name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
@@ -202,16 +208,16 @@ def render(lang, c):
         <h2>{c['playerTitle']}</h2><p>{c['playerBody']}</p>
         <a class="notes" href="updates/#v1-0-6">{c['notes']} {expand}</a>
       </div>
-      {capture(f"{releases}106-{lang}-menu.jpg",c['playerAlt'],1680,774)}
+      {capture(f"{releases}106-{lang}-menu.jpg",c['playerAlt'],900,441,'player')}
     </section>
     <div class="container portable">
       <section id="overview">
         <p class="eyebrow">iPhone &amp; iPad</p><h2>{c['downloads']}</h2><p>{c['downloadsbody']}</p>
-        {capture(f"{media}phone-{lang}.webp",c['phonealt'],680,1477)}
+        {capture(f"{media}phone-{lang}.webp",c['phonealt'],420,857,'pro-max')}
       </section>
       <section id="duo">
         <p class="eyebrow">iPhone Duo</p><h2>{c['duotitle']}</h2><p>{c['duobody']}</p>
-        {capture(f"{media}duo-{lang}.webp",c['duoalt'],800,1164)}
+        {capture(f"{media}duo-{lang}.webp",c['duoalt'],540,753,'duo-closed')}
       </section>
     </div>
     <section class="container tv-feature" id="tvos">

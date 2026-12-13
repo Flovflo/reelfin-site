@@ -87,15 +87,13 @@
 .notes:hover { color: var(--accent); }
 .capture { display: block; cursor: zoom-in; }
 .capture img { width: 100%; height: auto; border-radius: inherit; }
-.feature-player .capture { border-radius: 12% / 25%; box-shadow: 0 0 0 1px #7f8288, 0 20px 50px #0006; }
 .portable { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .portable section { display: flex; flex-direction: column; border-radius: 28px; padding: clamp(30px, 4vw, 62px); background: radial-gradient(ellipse at 50% 90%, #183944, transparent 70%), #131519; }
 .portable #duo { background: radial-gradient(ellipse at 50% 90%, #402d25, transparent 70%), #171617; }
 .portable section h2 { font-size: clamp(32px, 3vw, 44px); }
 .portable section h2 + p { font-size: 17px; margin-bottom: 40px; }
-.portable .capture { margin: auto auto 0; height: min(41vw, 520px); }
-.portable .capture img { height: 100%; width: auto; border-radius: 12% / 6%; box-shadow: 0 0 0 1px #ffffff40, 0 20px 40px #0004; }
-#duo .capture img { border-radius: 10% / 7%; }
+.portable .capture { margin: auto auto 0; height: min(43vw, 542px); max-width: 100%; }
+.portable .capture img { height: 100%; width: auto; object-fit: contain; }
 .tv-feature { grid-template-columns: minmax(0, 1fr) 32%; }
 .tv-feature .capture { grid-area: 1 / 1; border-radius: 12px; box-shadow: 0 0 0 1px #383a42; }
 .home .compatibility { margin-top: 0; border-radius: 0; border-width: 1px 0; padding-inline: 0; background: transparent; }
@@ -146,9 +144,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .feature-player, .tv-feature { display: flex; flex-direction: column; align-items: stretch; gap: 34px; padding-block: 70px; }
   .home h2 + p { font-size: 16px; }
   .portable { grid-template-columns: 1fr; gap: 16px; }
-  .portable .capture { height: min(106vw, 500px); max-width: 100%; }
+  .portable .capture { height: min(116vw, 525px); }
   .portable section { padding: 28px 24px; }
-  #duo .capture { height: min(85vw, 440px); }
+  #duo .capture { height: min(98vw, 492px); }
   .home .faq { padding-top: 64px; }
   .viewer { padding: 12px; }
   .viewer[open] { gap: 12px; }
