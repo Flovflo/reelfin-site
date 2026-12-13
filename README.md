@@ -69,3 +69,15 @@ site. Creating a local preview does not publish anything.
 - Privacy: `https://reelfin.flowly.ovh/privacy.html`
 - Support: `https://reelfin.flowly.ovh/support.html`
 - Terms: `https://reelfin.flowly.ovh/terms.html`
+
+### Homepage devices
+
+The player, phone and Duo previews show native ReelFin demo captures in the
+licensed iPhone 18 Pro Max (Silver) and iPhone Duo (Star White, outer display)
+artwork. Each preview opens the original screenshot. The 1× and 2× WebP files
+are checked in. Only the optional export needs Node with sharp 0.35.6.
+
+With both licensed Apple Design Resources volumes mounted, run
+`node scripts/export_home_devices.cjs "<iPhone 18 volume>" "<iPhone Duo volume>" "<app .artifacts>"`.
+The exporter checks the native dimensions after applying the screenshot's
+orientation. Keep source PNGs and disk images outside the public site.
