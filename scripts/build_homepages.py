@@ -19,8 +19,8 @@ COPY = {
  'skip':'Skip to content', 'nav':'Primary navigation', 'app':'The app', 'faq':'FAQ', 'menu':'Open navigation',
  'path':'index.html', 'prefix':'', 'title':'ReelFin — Jellyfin player for iPhone, iPad and Apple TV',
  'description':'Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.',
- 'headline':'Jellyfin,', 'emphasis':'full screen.',
- 'intro':'Watch films and shows from your server with ReelFin, a native player for iPhone, iPad and Apple TV.',
+ 'tagline':'Jellyfin, full screen.', 'burst':'Replay the ReelFin logo animation',
+ 'intro':'Watch films and shows from your Jellyfin server with native playback on iPhone, iPad and Apple TV.',
  'download':'Download', 'downloadfull':'Download on the App Store', 'preview':'View player',
  'tour':'Inside ReelFin', 'credit':'Demo library · Content not included',
  'previous':'Previous screenshot', 'next':'Next screenshot', 'close':'Close', 'enlarge':'Enlarge',
@@ -61,8 +61,8 @@ COPY = {
  'skip':'Aller au contenu', 'nav':'Navigation principale', 'app':'L’app', 'faq':'FAQ', 'menu':'Ouvrir la navigation',
  'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin — Le lecteur Jellyfin pour iPhone, iPad et Apple TV',
  'description':'Retrouvez les films et séries de votre serveur Jellyfin sur iPhone, iPad et Apple TV. Lecture native, reprise entre appareils et téléchargements sur mobile.',
- 'headline':'Jellyfin,', 'emphasis':'plein écran.',
- 'intro':'Retrouvez les films et séries de votre serveur dans ReelFin, le lecteur natif pour iPhone, iPad et Apple TV.',
+ 'tagline':'Jellyfin, plein écran.', 'burst':'Rejouer l’animation du logo ReelFin',
+ 'intro':'Vos films et séries en lecture native sur iPhone, iPad et Apple TV, depuis votre serveur Jellyfin.',
  'download':'Télécharger', 'downloadfull':'Télécharger sur l’App Store', 'preview':'Voir le lecteur',
  'tour':'L’app en images', 'credit':'Médiathèque de démonstration · Contenus non inclus',
  'previous':'Capture précédente', 'next':'Capture suivante', 'close':'Fermer', 'enlarge':'Agrandir',
@@ -171,7 +171,8 @@ def render(lang, c):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{p}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{p}assets/site.css?v=cinema-21">
-  <link rel="stylesheet" href="{p}assets/home.css?v=1">
+  <link rel="stylesheet" href="{p}assets/home.css?v=2">
+  <script defer src="{p}assets/emblem.js?v=1"></script>
   <script defer src="{p}assets/site.js?v=cinema-21"></script>
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'MobileApplication','name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
 </head>
@@ -179,11 +180,18 @@ def render(lang, c):
 {header}
   <main id="main-content">
     <section class="premiere" id="top" aria-labelledby="headline">
-      <img class="backdrop" src="{media}la-traque.webp" width="1672" height="941" fetchpriority="high" alt="">
-      <div class="container introduction">
-        <h1 id="headline">{c['headline']}<em>{c['emphasis']}</em></h1>
+      <div class="container masthead">
+        <div class="emblem-stage">
+          <button type="button" class="emblem" disabled aria-label="{c['burst']}">
+            <img src="{media}reelfin.webp" width="1024" height="1024" alt="" fetchpriority="high">
+          </button>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="introduction">
+        <h1 id="headline">ReelFin<em>{c['tagline']}</em></h1>
         <p>{c['intro']}</p>
         <div class="actions">{cta}<a class="button preview" href="{scenes[0][2]}" data-player><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q1.6 1 0 2L6 18q-2 1-2-1Z"/></svg>{c['preview']}</a></div>
+        </div>
       </div>
     </section>
     <section class="container scenes" id="story" aria-labelledby="tour">

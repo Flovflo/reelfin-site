@@ -24,7 +24,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="assets/site.css?v=cinema-21">
-  <link rel="stylesheet" href="assets/home.css?v=1">
+  <link rel="stylesheet" href="assets/home.css?v=2">
+  <script defer src="assets/emblem.js?v=1"></script>
   <script defer src="assets/site.js?v=cinema-21"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "ReelFin", "operatingSystem": "iOS 26+, iPadOS 26+, tvOS 26+", "applicationCategory": "EntertainmentApplication", "description": "Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.", "url": "https://reelfin.flowly.ovh/", "downloadUrl": "https://apps.apple.com/app/reelfin/id6762079357", "author": {"@type": "Person", "name": "Florian Taffin"}}</script>
 </head>
@@ -42,11 +43,18 @@
   </header>
   <main id="main-content">
     <section class="premiere" id="top" aria-labelledby="headline">
-      <img class="backdrop" src="assets/media/home/la-traque.webp" width="1672" height="941" fetchpriority="high" alt="">
-      <div class="container introduction">
-        <h1 id="headline">Jellyfin,<em>full screen.</em></h1>
-        <p>Watch films and shows from your server with ReelFin, a native player for iPhone, iPad and Apple TV.</p>
+      <div class="container masthead">
+        <div class="emblem-stage">
+          <button type="button" class="emblem" disabled aria-label="Replay the ReelFin logo animation">
+            <img src="assets/media/home/reelfin.webp" width="1024" height="1024" alt="" fetchpriority="high">
+          </button>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="introduction">
+        <h1 id="headline">ReelFin<em>Jellyfin, full screen.</em></h1>
+        <p>Watch films and shows from your Jellyfin server with native playback on iPhone, iPad and Apple TV.</p>
         <div class="actions"><a class="button button--primary" href="https://apps.apple.com/app/reelfin/id6762079357" aria-label="Download on the App Store"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 6v25m-9-9 9 9 9-9M10 32v9h28v-9" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a><a class="button preview" href="assets/media/releases/106-en-transport.jpg" data-player><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q1.6 1 0 2L6 18q-2 1-2-1Z"/></svg>View player</a></div>
+        </div>
       </div>
     </section>
     <section class="container scenes" id="story" aria-labelledby="tour">
