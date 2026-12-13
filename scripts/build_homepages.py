@@ -18,9 +18,9 @@ COPY = {
 'en': {
  'skip':'Skip to content', 'nav':'Primary navigation', 'app':'The app', 'faq':'FAQ', 'menu':'Open navigation',
  'path':'index.html', 'prefix':'', 'title':'ReelFin — Jellyfin player for iPhone, iPad and Apple TV',
- 'description':'Watch films and shows from your Jellyfin server on iPhone, iPad and Apple TV with native playback, shared progress and offline viewing on mobile.',
- 'tagline':'Jellyfin, full screen.',
- 'intro':'Watch films and shows from your Jellyfin server with native playback on iPhone, iPad and Apple TV.',
+ 'description':'Get fast starts and smooth Jellyfin playback on iPhone, iPad and Apple TV. Resume on another screen or download movies and shows on mobile.',
+ 'tagline':'Jellyfin at full speed.',
+ 'intro':'Fast starts and smooth playback for your movies and shows on iPhone, iPad and Apple TV.',
  'download':'Download', 'downloadfull':'Download on the App Store', 'preview':'View player',
  'tour':'Inside ReelFin', 'credit':'Demo library · Content not included',
  'previous':'Previous screenshot', 'next':'Next screenshot', 'close':'Close', 'enlarge':'Enlarge',
@@ -30,8 +30,8 @@ COPY = {
   ('Resume','iPhone','The film details show the position saved on your Jellyfin server.'),
   ('Episodes','iPad','Browse episodes by season just below the series synopsis.')
  ],
- 'player':'The player', 'playerTitle':'Controls within reach.',
- 'playerBody':'Change playback speed, switch audio tracks or set a sleep timer without leaving the film.',
+ 'player':'The player', 'playerTitle':'Less waiting. More watching.',
+ 'playerBody':'Missed a line? Jump back ten seconds. ReelFin can replay a scene from its cache without fetching it again from your server.',
  'playerAlt':'ReelFin playback settings on iPhone 18 Pro Max', 'notes':'Explore version 1.0.6',
  'downloads':'Watch offline.',
  'downloadsbody':'Download compatible titles on iPhone or iPad. When you reconnect, ReelFin sends your progress back to Jellyfin.',
@@ -39,8 +39,8 @@ COPY = {
  'duotitle':'Open or closed.',
  'duobody':'Browse your library on the large inner display. Close your iPhone Duo and pick up the episode on the outer screen.',
  'duoalt':'A series page on the outer display of iPhone Duo',
- 'tvtitle':'Settle in with the remote.',
- 'tvbody':'Continue watching straight from Home. When the file and device are compatible, ReelFin plays the original video without transcoding.',
+ 'tvtitle':'A head start on playback.',
+ 'tvbody':'ReelFin can start preparing your next scene as soon as you highlight a title on Apple TV. Compatible videos play directly without transcoding.',
  'tvalt':'ReelFin Home on Apple TV with films and shows to resume',
  'everywhere':'Compatibility', 'future':'In development', 'faqtitle':'Common questions',
  'closing':'Your library awaits.', 'closingbody':'Requires an account on a Jellyfin server.',
@@ -60,9 +60,9 @@ COPY = {
 'fr': {
  'skip':'Aller au contenu', 'nav':'Navigation principale', 'app':'L’app', 'faq':'FAQ', 'menu':'Ouvrir la navigation',
  'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin — Le lecteur Jellyfin pour iPhone, iPad et Apple TV',
- 'description':'Retrouvez les films et séries de votre serveur Jellyfin sur iPhone, iPad et Apple TV. Lecture native, reprise entre appareils et téléchargements sur mobile.',
- 'tagline':'Jellyfin, plein écran.',
- 'intro':'Vos films et séries en lecture native sur iPhone, iPad et Apple TV, depuis votre serveur Jellyfin.',
+ 'description':'ReelFin, le lecteur Jellyfin rapide et fluide pour iPhone, iPad et Apple TV. Reprenez vos films sur un autre écran ou téléchargez-les sur mobile.',
+ 'tagline':'Jellyfin à pleine vitesse.',
+ 'intro':'Démarrage rapide, lecture fluide. Retrouvez vos films et séries sur iPhone, iPad et Apple TV.',
  'download':'Télécharger', 'downloadfull':'Télécharger sur l’App Store', 'preview':'Voir le lecteur',
  'tour':'L’app en images', 'credit':'Médiathèque de démonstration · Contenus non inclus',
  'previous':'Capture précédente', 'next':'Capture suivante', 'close':'Fermer', 'enlarge':'Agrandir',
@@ -72,8 +72,8 @@ COPY = {
   ('La reprise','iPhone','La fiche du film affiche la position enregistrée sur votre serveur Jellyfin.'),
   ('Les épisodes','iPad','Parcourez les épisodes de chaque saison sous le résumé de la série.')
  ],
- 'player':'Le lecteur', 'playerTitle':'Tout reste à portée de main.',
- 'playerBody':'Réglez la vitesse, changez de piste audio ou programmez l’arrêt de la lecture sans quitter le film.',
+ 'player':'Le lecteur', 'playerTitle':'Moins d’attente. Plus de cinéma.',
+ 'playerBody':'Une réplique vous échappe ? Revenez dix secondes en arrière. ReelFin réutilise les scènes en mémoire pour éviter de les charger à nouveau.',
  'playerAlt':'Menu des réglages dans le lecteur ReelFin sur iPhone 18 Pro Max',
  'notes':'Découvrir la version 1.0.6',
  'downloads':'Même hors connexion.',
@@ -82,8 +82,8 @@ COPY = {
  'duotitle':'Ouvert ou fermé.',
  'duobody':'Parcourez votre médiathèque sur le grand écran intérieur. Une fois l’iPhone Duo refermé, retrouvez votre épisode sur l’écran extérieur.',
  'duoalt':'Fiche de série sur l’écran extérieur de l’iPhone Duo',
- 'tvtitle':'Votre cinéma au salon.',
- 'tvbody':'Retrouvez les titres à suivre dès l’accueil. Quand le fichier et l’appareil sont compatibles, ReelFin lit la vidéo originale sans conversion.',
+ 'tvtitle':'Un temps d’avance.',
+ 'tvbody':'Dès que vous sélectionnez un titre sur Apple TV, ReelFin peut préparer la reprise. Sur les fichiers compatibles, la lecture démarre directement, sans conversion.',
  'tvalt':'Accueil de ReelFin sur Apple TV avec les films et séries à reprendre',
  'everywhere':'Compatibilité', 'future':'En préparation', 'faqtitle':'Questions fréquentes',
  'closing':'Votre médiathèque vous attend.', 'closingbody':'Un compte sur un serveur Jellyfin est nécessaire.',
@@ -170,7 +170,7 @@ def render(lang, c):
   <meta property="og:description" content="{c['description']}">
   <meta property="og:url" content="{BASE}{'' if lang=='en' else 'fr/'}">
   <meta property="og:locale" content="{'en_US' if lang=='en' else 'fr_FR'}">
-  <meta property="og:image" content="{BASE}assets/media/home/social-{lang}.jpg">
+  <meta property="og:image" content="{BASE}assets/media/home/social-{lang}.jpg?v=2">
   <meta property="og:image:alt" content="{c['title']}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
