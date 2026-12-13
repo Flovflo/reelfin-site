@@ -34,22 +34,16 @@ numbers stable because their anchors are also RSS item identifiers.
 
 ## Product media
 
-`assets/media/cinema/` contains web-optimised native ReelFin captures and fictional
-poster artwork. Product captures show the app's demonstration library. They are
-marketing illustrations, not evidence of live-server playback or media supplied
-with ReelFin. On-page credits state that the artwork is fictional and content is
-not included.
+The homepages use the fictional library supplied with the ReelFin demo.
+`assets/media/home/` holds the La Traque backdrop, four gallery covers,
+localised app captures and two 1200 × 630 social previews. Keep the wide
+backdrop and the portrait covers uncropped in the source files. The layout in
+`assets/home.css` sets the focal point for each screen size.
 
-The poster manifest is `assets/media/cinema/posters.json`; its order controls the
-feature preview and horizontal library rail. The Mac platform is explicitly
-labelled in development, with no public Mac download link.
-
-The current collection contains 40 original fictional posters. Source hashes and
-the coverage of the seven refreshed iPhone, iPad and Apple TV captures are recorded
-in `assets/media/cinema/native-captures.json`. Existing Duo captures remain in use
-until new native Open/Closed captures are available; they still show Aurora.
-The refreshed iPad asset is retained for preparation and is not inserted in the
-public page. The FR/EN social previews use the new cinema composition.
+Each gallery cover links to a real application screenshot. The optional dialog
+adds captions, arrow keys and swipe navigation. The player screenshots come
+from the 1.0.6 simulator build in `assets/media/releases/`. Keep the FR and EN
+files in sync, and use only the demo library for public screenshots.
 
 ## Checks
 
