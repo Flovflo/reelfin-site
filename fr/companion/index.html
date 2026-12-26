@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installer ReelFin Companion sur Jellyfin</title>
+  <meta name="description" content="Reprenez un film au bon endroit. Avec l’extension, Jellyfin peut indiquer au lecteur où commencer à charger la vidéo pendant qu’il en lit les métadonnées.">
+  <link rel="canonical" href="https://reelfin.flowly.ovh/fr/companion/">
+  <link rel="alternate" hreflang="en" href="https://reelfin.flowly.ovh/companion/">
+  <link rel="alternate" hreflang="fr" href="https://reelfin.flowly.ovh/fr/companion/">
+  <link rel="alternate" hreflang="x-default" href="https://reelfin.flowly.ovh/companion/">
+  <meta property="og:title" content="Installer ReelFin Companion sur Jellyfin">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reelfin.flowly.ovh/fr/companion/">
+  <meta property="og:description" content="Reprenez un film au bon endroit. Avec l’extension, Jellyfin peut indiquer au lecteur où commencer à charger la vidéo pendant qu’il en lit les métadonnées.">
+  <meta property="og:image" content="https://reelfin.flowly.ovh/assets/media/home/social-fr.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/media/NEW/reelfin-mark.png">
+  <link rel="stylesheet" href="../../assets/site.css?v=cinema-20">
+  <link rel="stylesheet" href="../../assets/companion.css?v=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://reelfin.flowly.ovh/fr/companion/", "headline": "Installer ReelFin Companion sur Jellyfin", "inLanguage": "fr", "description": "Reprenez un film au bon endroit. Avec l’extension, Jellyfin peut indiquer au lecteur où commencer à charger la vidéo pendant qu’il en lit les métadonnées.", "about": {"@type": "SoftwareApplication", "name": "ReelFin Companion", "url": "https://github.com/Flovflo/reelfin-jellyfin"}}</script>
+  <script defer src="../../assets/site.js?v=cinema-19"></script>
+  <script defer src="../../assets/companion.js?v=1"></script>
+</head>
+<body id="top" class="guide">
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <header class="site-header site-header--marketing">
+    <div class="site-header__inner">
+      <a class="brand" href="../#top" aria-label="ReelFin"><span class="brand__mark" aria-hidden="true"><img src="../../assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span></a>
+      <nav class="site-nav" aria-label="Navigation principale"><a href="../#story">L’app</a><a href="../#duo">iPhone Duo</a><a href="../#tvos">Apple TV</a><a href="../updates/">Nouveautés</a><a href="../#faq">FAQ</a></nav>
+      <nav class="language-switch" aria-label="Langue"><a href="../../companion/" lang="en" hreflang="en" >EN</a><span aria-hidden="true">/</span><a href="../../fr/companion/" lang="fr" hreflang="fr" aria-current="page">FR</a></nav>
+      <a class="button button--primary site-header__cta" href="https://apps.apple.com/app/reelfin/id6762079357">App Store <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir la navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation principale" hidden><a href="../#story">L’app</a><a href="../#duo">iPhone Duo</a><a href="../#tvos">Apple TV</a><a href="../updates/">Nouveautés</a><a href="../#faq">FAQ</a><a href="https://apps.apple.com/app/reelfin/id6762079357">Télécharger sur l’App Store ↗</a></nav>
+  </header>
+  <main class="container" id="main-content">
+    <div class="guide-intro">
+      <div>
+        <p class="guide-label">Jellyfin · Installation sur le serveur</p>
+        <h1>Installer ReelFin Companion sur Jellyfin</h1>
+        <p class="guide-lead">Reprenez un film au bon endroit. Avec l’extension, Jellyfin peut indiquer au lecteur où commencer à charger la vidéo pendant qu’il en lit les métadonnées.</p>
+        <a href="#install" class="guide-jump">Aller à l’installation <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="timeline" aria-label="Exemple de reprise">
+        <img src="../../assets/media/home/orbit.webp" width="760" height="428" alt="">
+        <div class="ticks" aria-hidden="true"><i></i></div>
+        <figcaption><span>Image clé <b>12:31</b></span><span>Reprise <b>12:34</b></span></figcaption>
+      </figure>
+    </div>
+    <div id="install" class="walkthrough">
+      <aside>
+        <h2>Avant de commencer</h2>
+        <p class="guide-requirements">Accès administrateur · Jellyfin 12.1 à 12.4</p>
+        <p>L’extension est facultative. Elle s’installe une seule fois sur le serveur Jellyfin. Si quelqu’un d’autre gère le serveur, envoyez-lui ce guide. Sur Plex, vous n’avez rien à installer.</p>
+        <p>Version de test 1.0.1.0 · Vérifiée sur Mac avec puce Apple</p>
+      </aside>
+      <div>
+        <section>
+          <h2>Installation sur le serveur</h2>
+          <ol><li><h3>Ajouter le dépôt</h3><p>Connectez-vous à Jellyfin dans un navigateur. Dans <strong>Tableau de bord → Extensions → Dépôts</strong>, choisissez <strong>+</strong>. Nommez le dépôt <strong>ReelFin Companion</strong>, collez l’adresse ci-dessous et enregistrez. Gardez les autres dépôts.</p><div class="manifest">
+        <label for="manifest">Adresse du manifeste</label>
+        <div class="copy-field">
+          <textarea id="manifest" readonly spellcheck="false" rows="2" lang="en" wrap="soft">https://raw.githubusercontent.com/Flovflo/reelfin-jellyfin/main/manifest.json</textarea>
+          <button type="button" class="button" hidden data-copy data-done="Adresse copiée" data-manual="Adresse sélectionnée. Utilisez la commande Copier de votre appareil.">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" stroke-linecap="round"/>
+            </svg>Copier
+          </button>
+        </div>
+        <p role="status" aria-live="polite"></p>
+    </div></li>
+<li><h3>Installer et redémarrer</h3><p>Dans <strong>Extensions → Catalogue</strong> ou <strong>Toutes</strong>, cherchez <strong>ReelFin Companion</strong> et choisissez <strong>Installer</strong>. Attendez la fin des lectures en cours, puis redémarrez Jellyfin. Vérifiez que l’extension est active.</p></li>
+<li><h3>Indexer la vidéothèque</h3><p>Dans <strong>Tâches planifiées</strong>, lancez <strong lang="en">Index ReelFin resume points</strong>. Attendez la fin du premier passage. Il peut réveiller les disques réseau. Par défaut, la tâche repasse chaque jour à 4 h, heure du serveur, et ignore les fichiers inchangés.</p></li>
+<li><h3>Essayer la reprise</h3><p>Dans ReelFin, activez le cache vidéo si nécessaire. Fermez puis rouvrez l’app. Sur la fiche d’un film MP4 déjà commencé, choisissez <strong>Reprendre</strong>. Le gain dépend du fichier, du réseau et du cache.</p></li></ol>
+        </section>
+        <section class="guide-help">
+          <h2>Vérification et dépannage</h2>
+          <details><summary>Comment vérifier l’indexation ?</summary><p>Recherchez <code>ReelFin scanned</code> dans les journaux Jellyfin. Le nombre après <code>wrote</code> indique combien de nouveaux index utilisables ont été créés. Il peut être nul au deuxième passage. Après une mise à jour, vérifiez l’activation et relancez la tâche si le cache du serveur a été vidé.</p></details>
+<details><summary>Quels fichiers sont concernés ?</summary><p>Les fichiers locaux MP4, M4V et MOV non fragmentés dotés d’une table d’images clés exploitable. Les MKV, les flux HLS et les transcodages gardent leur fonctionnement habituel.</p></details>
+<details><summary>Mes vidéos ou ma progression changent-elles ?</summary><p>L’extension conserve ses index dans le dossier <code>reelfin-index</code> du cache du serveur. Elle laisse les vidéos et la progression intactes. L’accès à un point de reprise exige une session Jellyfin et le droit de lire le titre.</p></details>
+<details><summary>Comment retirer l’extension ?</summary><p>Désinstallez-la dans le tableau de bord. Quand les lectures sont terminées, redémarrez Jellyfin. Vous pouvez aussi retirer le dépôt. ReelFin continuera à fonctionner.</p></details>
+          <div class="guide-links">
+            <a href="https://github.com/Flovflo/reelfin-jellyfin">Dépôt de l’extension ↗</a>
+            <a href="https://jellyfin.org/docs/general/server/plugins/">Documentation Jellyfin ↗</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="../#top"><span class="brand__mark" aria-hidden="true"><img src="../../assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span></a><p>Un client indépendant pour votre médiathèque Jellyfin. Sans affiliation avec Jellyfin.</p><p class="site-footer__credit">Apple, Apple TV, iPhone, iPad, Mac, App Store et TestFlight sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays.</p></div><nav class="site-footer__links" aria-label="Pied de page"><a href="../updates/">Nouveautés</a><a href="../companion/">ReelFin Companion</a><a href="../../support.html">Assistance</a><a href="../../privacy.html">Confidentialité</a><a href="../../terms.html">Conditions</a></nav></footer>
+</body>
+</html>

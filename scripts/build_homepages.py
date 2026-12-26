@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 import json
+from build_companion import render_companion
 from build_updates import render_updates, LABELS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,9 +103,10 @@ COPY = {
 }}
 
 
-def chrome(lang, c, p, updates=False):
- home='../' if updates else ''
- path='updates/' if updates else 'index.html'
+def chrome(lang, c, p, section=''):
+ home='../' if section else ''
+ path=section+'/' if section else 'index.html'
+ updates=section=='updates'
  current=' aria-current="page"' if updates else ''
  updates_link=f'<a href="{home}updates/"{current}>{LABELS[lang]["nav"]}</a>'
  brand=f'<span class="brand__mark" aria-hidden="true"><img src="{p}assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span>'
@@ -120,7 +122,7 @@ def chrome(lang, c, p, updates=False):
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="{c['nav']}" hidden>{links}<a href="{STORE}">{c['downloadfull']} ↗</a></nav>
   </header>'''
- footer=f'''  <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="{home}#top">{brand}</a><p>{c['footer']}</p><p class="site-footer__credit">{c['applecredit']}</p></div><nav class="site-footer__links" aria-label="{'Footer' if lang=='en' else 'Pied de page'}">{updates_link}<a href="{p}support.html">{c['support']}</a><a href="{p}privacy.html">{c['privacy']}</a><a href="{p}terms.html">{c['terms']}</a></nav></footer>'''
+ footer=f'''  <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="{home}#top">{brand}</a><p>{c['footer']}</p><p class="site-footer__credit">{c['applecredit']}</p></div><nav class="site-footer__links" aria-label="{'Footer' if lang=='en' else 'Pied de page'}">{updates_link}<a href="{home}companion/">ReelFin Companion</a><a href="{p}support.html">{c['support']}</a><a href="{p}privacy.html">{c['privacy']}</a><a href="{p}terms.html">{c['terms']}</a></nav></footer>'''
  return header,footer
 
 def render(lang, c):
@@ -255,5 +257,6 @@ if __name__=='__main__':
  for lang,copy in COPY.items():
   render(lang,copy)
   prefix='../'+copy['prefix']
-  render_updates(ROOT,BASE,lang,prefix,releases,*chrome(lang,copy,prefix,updates=True))
- print('Rendered homepages, release notes and RSS feeds in English and French')
+  render_updates(ROOT,BASE,lang,prefix,releases,*chrome(lang,copy,prefix,'updates'))
+  render_companion(ROOT,BASE,lang,prefix,*chrome(lang,copy,prefix,'companion'))
+ print('Rendered homepages, the Companion guide, release notes and RSS feeds in English and French')

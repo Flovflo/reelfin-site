@@ -1,0 +1,91 @@
+.guide {
+  --accent: #9ce5df;
+  --canvas: #090a0d;
+  --page-width: 1160px;
+}
+.guide .site-header:not(.is-scrolled) { background: var(--canvas); }
+.guide .button { border-radius: 32px; }
+.guide .brand__mark { mix-blend-mode: screen; }
+.guide-intro, .walkthrough { display: grid; align-items: center; gap: clamp(32px, 6vw, 88px); }
+.guide-intro { grid-template-columns: 1.15fr 1fr; padding: clamp(40px, 6vw, 84px) 0; }
+.guide-label, .guide-jump, .guide-links { color: var(--accent); font-size: 15px; font-weight: 580; }
+.guide h1, .guide h2, .guide h3 { text-wrap: balance; line-height: 1.1; font-weight: 620; }
+.guide h1 { margin: 18px 0; font-size: clamp(44px, 5.4vw, 74px); letter-spacing: -.055em; }
+.guide-lead { color: #bfc1c8; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.52; }
+.guide-jump { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; margin-top: 16px; }
+.guide-jump span { font-size: 22px; }
+.guide main a:hover { text-decoration: underline; text-underline-offset: .24em; }
+.timeline {
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.6;
+  display: grid; align-content: end; padding: clamp(16px, 2.5vw, 30px);
+  border-radius: 22px; background: #192630; box-shadow: 0 16px 70px #467fa21c;
+}
+.timeline img, .timeline::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; }
+.timeline::after { content: ""; z-index: -1; background: linear-gradient(180deg, transparent 10%, #07131944 38%, #03090ef5 89%); }
+.timeline figcaption { position: relative; height: 46px; }
+.timeline span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; display: grid; text-align: center; white-space: nowrap; font-size: 14px; }
+.timeline span:first-child { left: 26%; color: var(--accent); }
+.timeline span:last-child { left: 65%; }
+.timeline b { font-size: 19px; line-height: 1.2; }
+.ticks { width: 100%; margin-bottom: 15px; height: 5px; background: #fff5; border-radius: 8px; }
+.ticks i { display: block; position: relative; margin-left: 26%; width: 39%; background: var(--accent); height: 100%; }
+.ticks i::before, .ticks i::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; background: currentColor; }
+.ticks i::before { left: 0; color: var(--accent); transform: translate(-50%, -50%) rotate(45deg); border-radius: 3px; }
+.ticks i::after { right: 0; transform: translate(50%, -50%); border-radius: 50%; }
+.walkthrough { border-top: 1px solid var(--line); grid-template-columns: 27% minmax(0, 1fr); align-items: start; padding: 52px 0 84px; }
+.walkthrough aside { position: sticky; top: 115px; color: var(--muted); font-size: 16px; }
+.walkthrough aside h2 { font-size: 22px; color: var(--text); }
+.walkthrough aside p { margin: 16px 0; }
+.guide-requirements { color: var(--accent); font-weight: 560; }
+.guide h2 { font-size: clamp(27px, 3vw, 34px); letter-spacing: -.035em; }
+.guide h3 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
+.guide ol { margin: 0; padding: 0; list-style: none; counter-reset: steps; }
+.guide li { position: relative; padding-left: 60px; margin-top: 36px; counter-increment: steps; }
+.guide li::before {
+  content: counter(steps); position: absolute; left: 0; top: -5px; display: grid; place-items: center;
+  width: 36px; height: 36px; font-weight: 600; border-radius: 100%; background: #9ce5df20; color: var(--accent);
+}
+.guide li p, .guide-help p { color: #bfc1c8; }
+.guide strong { color: #edf2f4; font-weight: 560; }
+.manifest { margin-top: 18px; }
+.manifest label { display: block; font-size: 14px; color: var(--muted); }
+.copy-field { display: flex; padding: 12px; gap: 12px; align-items: center; margin-top: 6px; border: 1px solid #485257; border-radius: 15px; background: #15191e; }
+.copy-field textarea { flex: 1; background: none; color: var(--text); border: 0; resize: none; font: 15px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; field-sizing: content; width: 100%; padding: 2px; min-height: 52px; }
+.copy-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+.copy-field .button { background: var(--accent); color: #0b2123; padding: 10px 16px; gap: 7px; }
+.copy-field .button:hover { background: #b8fffb; }
+.copy-field button[hidden] { display: none; }
+.guide li [role="status"] { font-size: 14px; color: var(--accent); margin: 4px 0 -18px; min-height: 24px; }
+.guide-help { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 40px; }
+.guide-help h2 { margin-bottom: 19px; }
+.guide-help details { border-bottom: 1px solid var(--line); }
+.guide-help summary { display: flex; gap: 12px; justify-content: space-between; padding: 19px 0; font-weight: 560; }
+.guide-help summary::-webkit-details-marker { display: none; }
+.guide-help summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1.1; }
+.guide-help details[open] summary::after { content: "−"; }
+.guide-help p { padding-bottom: 21px; }
+.guide-help code { font-size: .91em; color: var(--text); }
+.guide-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; }
+.guide-links a { display: flex; min-height: 44px; align-items: center; }
+@media (max-width: 940px) {
+  .guide-intro { grid-template-columns: 1fr 44%; }
+  .copy-field { flex-wrap: wrap; }
+  .copy-field textarea { flex-basis: 100%; min-height: 78px; }
+}
+@media (max-width: 780px) {
+  .guide-intro, .walkthrough { display: block; }
+  .timeline { margin-top: 20px; aspect-ratio: 2; }
+  .walkthrough { padding: 32px 0 46px; }
+  .walkthrough aside { position: static; margin-bottom: 36px; }
+  .walkthrough aside p { margin: 9px 0; }
+  .guide li { padding-left: 0; margin-top: 30px; }
+  .guide h3 { padding-left: 46px; min-height: 34px; display: flex; align-items: center; line-height: 1.25; }
+  .guide li::before { top: 0; width: 34px; height: 34px; }
+  .guide .copy-field textarea { font-size: 16px; min-height: 82px; }
+}
+@media (max-width: 380px) {
+  .guide h1 { font-size: 38px; }
+  .guide .copy-field textarea { min-height: 102px; }
+  .timeline { aspect-ratio: 1.65; }
+}
+@media (max-height: 620px) { .walkthrough aside { position: static; } }

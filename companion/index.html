@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install ReelFin Companion on Jellyfin</title>
+  <meta name="description" content="Pick up where you left off. With Companion, Jellyfin can tell the player where to start loading your video while it reads the file’s metadata.">
+  <link rel="canonical" href="https://reelfin.flowly.ovh/companion/">
+  <link rel="alternate" hreflang="en" href="https://reelfin.flowly.ovh/companion/">
+  <link rel="alternate" hreflang="fr" href="https://reelfin.flowly.ovh/fr/companion/">
+  <link rel="alternate" hreflang="x-default" href="https://reelfin.flowly.ovh/companion/">
+  <meta property="og:title" content="Install ReelFin Companion on Jellyfin">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reelfin.flowly.ovh/companion/">
+  <meta property="og:description" content="Pick up where you left off. With Companion, Jellyfin can tell the player where to start loading your video while it reads the file’s metadata.">
+  <meta property="og:image" content="https://reelfin.flowly.ovh/assets/media/home/social-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/media/NEW/reelfin-mark.png">
+  <link rel="stylesheet" href="../assets/site.css?v=cinema-20">
+  <link rel="stylesheet" href="../assets/companion.css?v=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://reelfin.flowly.ovh/companion/", "headline": "Install ReelFin Companion on Jellyfin", "inLanguage": "en", "description": "Pick up where you left off. With Companion, Jellyfin can tell the player where to start loading your video while it reads the file’s metadata.", "about": {"@type": "SoftwareApplication", "name": "ReelFin Companion", "url": "https://github.com/Flovflo/reelfin-jellyfin"}}</script>
+  <script defer src="../assets/site.js?v=cinema-19"></script>
+  <script defer src="../assets/companion.js?v=1"></script>
+</head>
+<body id="top" class="guide">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header site-header--marketing">
+    <div class="site-header__inner">
+      <a class="brand" href="../#top" aria-label="ReelFin"><span class="brand__mark" aria-hidden="true"><img src="../assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span></a>
+      <nav class="site-nav" aria-label="Primary navigation"><a href="../#story">The app</a><a href="../#duo">iPhone Duo</a><a href="../#tvos">Apple TV</a><a href="../updates/">Updates</a><a href="../#faq">FAQ</a></nav>
+      <nav class="language-switch" aria-label="Language"><a href="../companion/" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="../fr/companion/" lang="fr" hreflang="fr" >FR</a></nav>
+      <a class="button button--primary site-header__cta" href="https://apps.apple.com/app/reelfin/id6762079357">App Store <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Primary navigation" hidden><a href="../#story">The app</a><a href="../#duo">iPhone Duo</a><a href="../#tvos">Apple TV</a><a href="../updates/">Updates</a><a href="../#faq">FAQ</a><a href="https://apps.apple.com/app/reelfin/id6762079357">Download on the App Store ↗</a></nav>
+  </header>
+  <main class="container" id="main-content">
+    <div class="guide-intro">
+      <div>
+        <p class="guide-label">Jellyfin · Server installation</p>
+        <h1>Install ReelFin Companion on Jellyfin</h1>
+        <p class="guide-lead">Pick up where you left off. With Companion, Jellyfin can tell the player where to start loading your video while it reads the file’s metadata.</p>
+        <a href="#install" class="guide-jump">Go to installation <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="timeline" aria-label="Resume example">
+        <img src="../assets/media/home/orbit.webp" width="760" height="428" alt="">
+        <div class="ticks" aria-hidden="true"><i></i></div>
+        <figcaption><span>Keyframe <b>12:31</b></span><span>Resume <b>12:34</b></span></figcaption>
+      </figure>
+    </div>
+    <div id="install" class="walkthrough">
+      <aside>
+        <h2>Before you start</h2>
+        <p class="guide-requirements">Administrator access · Jellyfin 12.1 to 12.4</p>
+        <p>Companion is optional. Install it once on the Jellyfin server. If someone else manages the server, share this guide with them. Plex needs no plugin.</p>
+        <p>Test build 1.0.1.0 · Verified on Apple silicon Macs</p>
+      </aside>
+      <div>
+        <section>
+          <h2>Server installation</h2>
+          <ol><li><h3>Add the repository</h3><p>Sign in to Jellyfin in a browser. Go to <strong>Dashboard → Plugins → Repositories</strong> and select <strong>+</strong>. Name it <strong>ReelFin Companion</strong>, paste the address below and save. Keep your existing repositories.</p><div class="manifest">
+        <label for="manifest">Manifest URL</label>
+        <div class="copy-field">
+          <textarea id="manifest" readonly spellcheck="false" rows="2" lang="en" wrap="soft">https://raw.githubusercontent.com/Flovflo/reelfin-jellyfin/main/manifest.json</textarea>
+          <button type="button" class="button" hidden data-copy data-done="Address copied" data-manual="Address selected. Use your device’s Copy command.">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" stroke-linecap="round"/>
+            </svg>Copy
+          </button>
+        </div>
+        <p role="status" aria-live="polite"></p>
+    </div></li>
+<li><h3>Install and restart</h3><p>Open <strong>Plugins → Catalog</strong> or <strong>All</strong>. Find <strong>ReelFin Companion</strong> and select <strong>Install</strong>. Wait until everyone has finished watching, then restart Jellyfin. Check that the plugin is active.</p></li>
+<li><h3>Index your library</h3><p>Open <strong>Scheduled Tasks</strong>. Run <strong>Index ReelFin resume points</strong> and let it finish. The first run may wake network drives. By default, the task runs daily at 4 am server time and skips files that haven’t changed.</p></li>
+<li><h3>Try resuming a movie</h3><p>Enable the video cache in ReelFin if needed. Quit and reopen the app. Open a partially watched MP4 and select <strong>Resume</strong>. Results depend on the file, your connection and the cache.</p></li></ol>
+        </section>
+        <section class="guide-help">
+          <h2>Checks and troubleshooting</h2>
+          <details><summary>How can I check the index?</summary><p>Find <code>ReelFin scanned</code> in the Jellyfin logs. The number after <code>wrote</code> counts new usable indexes. Zero is normal on a repeat run. After an upgrade, check the plugin is active and rerun the task if you cleared the server cache.</p></details>
+<details><summary>Which files benefit?</summary><p>Local, non-fragmented MP4, M4V and MOV files with a usable keyframe table. MKV files, HLS streams and transcoded playback work as usual.</p></details>
+<details><summary>Does it change my files or progress?</summary><p>Companion stores indexes under <code>reelfin-index</code> in the server cache. It leaves files and watch progress intact. Each lookup requires an active Jellyfin session and permission to play the title.</p></details>
+<details><summary>How do I remove it?</summary><p>Uninstall the plugin from the dashboard. Restart Jellyfin once playback sessions have ended. You can also remove the repository. ReelFin will keep working.</p></details>
+          <div class="guide-links">
+            <a href="https://github.com/Flovflo/reelfin-jellyfin">Plugin repository ↗</a>
+            <a href="https://jellyfin.org/docs/general/server/plugins/">Jellyfin documentation ↗</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" id="privacy"><div><a class="brand brand--footer" href="../#top"><span class="brand__mark" aria-hidden="true"><img src="../assets/media/NEW/reelfin-mark.png" alt="" width="400" height="240"></span><span>ReelFin</span></a><p>An independent client for your own Jellyfin library. Not affiliated with Jellyfin.</p><p class="site-footer__credit">Apple, Apple TV, iPhone, iPad, Mac, App Store and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries.</p></div><nav class="site-footer__links" aria-label="Footer"><a href="../updates/">Updates</a><a href="../companion/">ReelFin Companion</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></footer>
+</body>
+</html>

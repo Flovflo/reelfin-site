@@ -20,6 +20,14 @@ analytics scripts or cookie storage on the marketing site.
 The shared CSS also styles the existing support, privacy and terms pages. Their
 policy and support wording is maintained directly in those HTML files.
 
+## Jellyfin server guide
+
+Edit `scripts/build_companion.py` and run the same homepage build to regenerate
+`/companion/` and `/fr/companion/`. Verify the public plugin manifest and the
+server versions it supports before changing the instructions. Check direct
+copying, manual selection if clipboard access is unavailable, the language
+switch, and the guide with JavaScript disabled.
+
 ## Release notes
 
 Add the newest version first in `scripts/updates.json`. Provide both languages,
