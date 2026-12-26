@@ -95,7 +95,7 @@ def render_companion(root, base, lang, prefix, header, footer):
   <meta property="og:type" content="article">
   <meta property="og:url" content="{url}">
   <meta property="og:description" content="{escape(c['intro'])}">
-  <meta property="og:image" content="{base}assets/media/home/social-{lang}.jpg">
+  <meta property="og:image" content="{base}assets/media/home/social-{lang}.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{prefix}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{prefix}assets/site.css?v=cinema-20">

@@ -54,6 +54,10 @@ adds captions, arrow keys and swipe navigation. The player screenshots come
 from the 1.0.6 simulator build in `assets/media/releases/`. Keep the FR and EN
 files in sync, and use only the demo library for public screenshots.
 
+Run `node scripts/export_social.cjs` after rebuilding the pages to refresh both
+social cards from the rendered masthead. The optional exporter uses
+`playwright-core` and Google Chrome. The HTML build still requires only Python.
+
 ## Checks
 
 ```bash

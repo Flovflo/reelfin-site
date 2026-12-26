@@ -18,24 +18,24 @@ ICONS = {
 COPY = {
 'en': {
  'skip':'Skip to content', 'nav':'Primary navigation', 'app':'The app', 'faq':'FAQ', 'menu':'Open navigation',
- 'path':'index.html', 'prefix':'', 'title':'ReelFin — Jellyfin player for iPhone, iPad and Apple TV',
- 'description':'Get fast starts and smooth Jellyfin playback on iPhone, iPad and Apple TV. Resume on another screen or download movies and shows on mobile.',
- 'tagline':'Jellyfin at full speed.',
- 'intro':'Fast starts and smooth playback for your movies and shows on iPhone, iPad and Apple TV.',
+ 'path':'index.html', 'prefix':'', 'title':'ReelFin for Jellyfin and Plex on iPhone, iPad and Apple TV',
+ 'description':'Watch your Jellyfin and Plex libraries on iPhone, iPad and Apple TV. Switch profiles, resume a movie or download eligible Jellyfin titles on mobile.',
+ 'tagline':'For Jellyfin and Plex.',
+ 'intro':'Switch between libraries and pick up where you left off on iPhone, iPad and Apple TV.',
  'download':'Download', 'downloadfull':'Download on the App Store', 'preview':'View player',
  'tour':'Inside ReelFin', 'credit':'Demo library · Content not included',
  'previous':'Previous screenshot', 'next':'Next screenshot', 'close':'Close', 'enlarge':'Enlarge',
  'scenes':[
   ('Player','iPhone','Tap the screen while watching to bring up the controls and skip ten seconds in either direction.'),
   ('Series','Apple TV','The Resume button on a series page shows which season and episode you were watching.'),
-  ('Resume','iPhone','The film details show the position saved on your Jellyfin server.'),
+  ('Resume','iPhone','The film details show the position saved on your server.'),
   ('Episodes','iPad','Browse episodes by season just below the series synopsis.')
  ],
  'player':'The player', 'playerTitle':'Less waiting. More watching.',
  'playerBody':'Missed a line? Jump back ten seconds. ReelFin can replay a scene from its cache without fetching it again from your server.',
  'playerAlt':'ReelFin playback settings on iPhone 18 Pro Max', 'notes':'Explore version 1.0.6',
  'downloads':'Watch offline.',
- 'downloadsbody':'Download compatible titles on iPhone or iPad. When you reconnect, ReelFin sends your progress back to Jellyfin.',
+ 'downloadsbody':'Download compatible Jellyfin titles on iPhone or iPad. When you reconnect, ReelFin sends your progress back to Jellyfin.',
  'phonealt':'Home on iPhone 18 Pro Max with the Continue Watching row',
  'duotitle':'Open or closed.',
  'duobody':'Browse your library on the large inner display. Close your iPhone Duo and pick up the episode on the outer screen.',
@@ -43,34 +43,36 @@ COPY = {
  'tvtitle':'A head start on playback.',
  'tvbody':'ReelFin can start preparing your next scene as soon as you highlight a title on Apple TV. Compatible videos play directly without transcoding.',
  'tvalt':'ReelFin Home on Apple TV with films and shows to resume',
- 'everywhere':'Compatibility', 'future':'In development', 'faqtitle':'Common questions',
- 'closing':'Your library awaits.', 'closingbody':'Requires an account on a Jellyfin server.',
+ 'everywhere':'Compatibility', 'macAvailability':'macOS 26+ · Jellyfin', 'faqtitle':'Common questions',
+ 'closing':'Your library awaits.', 'closingbody':'Requires access to a Jellyfin or Plex Media Server library.',
  'questions':[
-  ('Do I need a Jellyfin server?', 'Yes. ReelFin is a client for your own Jellyfin server, or a server you are authorised to use. Enter the server address and sign in to your Jellyfin account.'),
+  ('How do I connect a library?', 'For Jellyfin, enter your server address and sign in or use Quick Connect. For Plex, choose Plex in ReelFin and enter the code at <a href="https://plex.tv/link/">plex.tv/link</a>. Then choose a Plex Media Server with a direct HTTPS connection.'),
+  ('Can I use both services?', 'Yes. Add each account in Settings under Account &amp; Server. Switch profiles there to open another library. Plex favourites in ReelFin stay on this device.'),
+  ('What is ReelFin Companion?', 'An optional Jellyfin plugin that helps ReelFin locate resume points in supported MP4, M4V and MOV files. <a href="companion/">See the installation guide</a>.'),
   ('Does ReelFin include movies or shows?', 'No. You bring your library. The screenshots and poster artwork on this page use a fictional demonstration collection. No movies or shows are supplied with the app.'),
-  ('Will every file Direct Play?', 'Direct Play depends on the file, codecs, subtitles and device. ReelFin uses native Apple playback, and Jellyfin may remux or transcode a file when it needs help.'),
-  ('Can I watch offline?', 'On iPhone and iPad, you can download compatible titles when your Jellyfin account allows downloads. File compatibility and available storage still apply. Downloads are not available on Apple TV.'),
+  ('Will every file Direct Play?', 'Direct Play depends on the file, codecs, subtitles and device. ReelFin uses native Apple playback, and Jellyfin can remux or transcode. For Plex, ReelFin plays compatible single-part originals with supported embedded tracks. Plex transcoding and external subtitles are unavailable.'),
+  ('Can I watch offline?', 'On iPhone and iPad, you can download compatible titles when your Jellyfin account allows downloads. File compatibility and available storage still apply. Downloads are unavailable for Plex and on Apple TV.'),
   ('How does ReelFin handle privacy?', 'Your session token is stored in Apple Keychain. ReelFin does not sell your personal data or use cross-app tracking. Optional crash diagnostics may be enabled in a production build. <a href="{prefix}privacy.html">Read the privacy policy</a>.'),
-  ('Is ReelFin available on Mac?', 'A dedicated Mac experience is in development. It is not available for public download yet. ReelFin is currently available for iPhone, iPad and Apple TV.')
+  ('Is ReelFin available on Mac?', 'The Mac version supports Jellyfin. Plex support on this page applies to iPhone, iPad and Apple TV.')
  ],
  'support':'Support', 'beta':'Join the beta', 'privacy':'Privacy', 'terms':'Terms',
  'applecredit':'Apple, Apple TV, iPhone, iPad, Mac, App Store and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries.',
- 'footer':'An independent client for your own Jellyfin library. Not affiliated with Jellyfin.',
+ 'footer':'An independent player for your libraries. ReelFin is unaffiliated with Jellyfin or Plex.',
  'platformlabel':'Supported platforms'
 },
 'fr': {
  'skip':'Aller au contenu', 'nav':'Navigation principale', 'app':'L’app', 'faq':'FAQ', 'menu':'Ouvrir la navigation',
- 'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin — Le lecteur Jellyfin pour iPhone, iPad et Apple TV',
- 'description':'ReelFin, le lecteur Jellyfin rapide et fluide pour iPhone, iPad et Apple TV. Reprenez vos films sur un autre écran ou téléchargez-les sur mobile.',
- 'tagline':'Jellyfin à pleine vitesse.',
- 'intro':'Démarrage rapide, lecture fluide. Retrouvez vos films et séries sur iPhone, iPad et Apple TV.',
+ 'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin pour Jellyfin et Plex sur iPhone, iPad et Apple TV',
+ 'description':'Retrouvez vos films et séries Jellyfin et Plex sur iPhone, iPad et Apple TV. Changez de profil et reprenez votre lecture sur un autre écran.',
+ 'tagline':'Pour Jellyfin et Plex.',
+ 'intro':'Passez d’une médiathèque à l’autre. Reprenez vos films et séries sur iPhone, iPad et Apple TV.',
  'download':'Télécharger', 'downloadfull':'Télécharger sur l’App Store', 'preview':'Voir le lecteur',
  'tour':'L’app en images', 'credit':'Médiathèque de démonstration · Contenus non inclus',
  'previous':'Capture précédente', 'next':'Capture suivante', 'close':'Fermer', 'enlarge':'Agrandir',
  'scenes':[
   ('Le lecteur','iPhone','Pendant la lecture, touchez l’écran pour afficher les commandes et avancer ou reculer de dix secondes.'),
   ('Les séries','Apple TV','Sur la fiche d’une série, le bouton Reprendre indique la saison et l’épisode en cours.'),
-  ('La reprise','iPhone','La fiche du film affiche la position enregistrée sur votre serveur Jellyfin.'),
+  ('La reprise','iPhone','La fiche du film affiche la position enregistrée sur votre serveur.'),
   ('Les épisodes','iPad','Parcourez les épisodes de chaque saison sous le résumé de la série.')
  ],
  'player':'Le lecteur', 'playerTitle':'Moins d’attente. Plus de cinéma.',
@@ -78,7 +80,7 @@ COPY = {
  'playerAlt':'Menu des réglages dans le lecteur ReelFin sur iPhone 18 Pro Max',
  'notes':'Découvrir la version 1.0.6',
  'downloads':'Même hors connexion.',
- 'downloadsbody':'Téléchargez les titres compatibles sur iPhone ou iPad. À votre retour en ligne, ReelFin transmet votre progression à Jellyfin.',
+ 'downloadsbody':'Sur iPhone ou iPad, téléchargez les titres compatibles de votre serveur Jellyfin. À votre retour en ligne, ReelFin transmet votre progression à Jellyfin.',
  'phonealt':'Accueil de ReelFin sur iPhone 18 Pro Max avec la rangée À suivre',
  'duotitle':'Ouvert ou fermé.',
  'duobody':'Parcourez votre médiathèque sur le grand écran intérieur. Une fois l’iPhone Duo refermé, retrouvez votre épisode sur l’écran extérieur.',
@@ -86,19 +88,21 @@ COPY = {
  'tvtitle':'Un temps d’avance.',
  'tvbody':'Dès que vous sélectionnez un titre sur Apple TV, ReelFin peut préparer la reprise. Sur les fichiers compatibles, la lecture démarre directement, sans conversion.',
  'tvalt':'Accueil de ReelFin sur Apple TV avec les films et séries à reprendre',
- 'everywhere':'Compatibilité', 'future':'En préparation', 'faqtitle':'Questions fréquentes',
- 'closing':'Votre médiathèque vous attend.', 'closingbody':'Un compte sur un serveur Jellyfin est nécessaire.',
+ 'everywhere':'Compatibilité', 'macAvailability':'macOS 26+ · Jellyfin', 'faqtitle':'Questions fréquentes',
+ 'closing':'Votre médiathèque vous attend.', 'closingbody':'Accès à un serveur Jellyfin ou Plex Media Server requis.',
  'questions':[
-  ('Faut-il un serveur Jellyfin ?', 'Oui. ReelFin se connecte à votre propre serveur Jellyfin ou à un serveur que vous êtes autorisé à utiliser. Saisissez son adresse puis connectez-vous à votre compte Jellyfin.'),
+  ('Comment connecter ma médiathèque ?', 'Pour Jellyfin, saisissez l’adresse du serveur, puis connectez-vous avec votre compte ou Quick Connect. Pour Plex, choisissez Plex dans ReelFin et saisissez le code sur <a href="https://plex.tv/link/">plex.tv/link</a>. Choisissez ensuite un serveur Plex Media Server accessible en HTTPS direct.'),
+  ('Puis-je utiliser les deux services ?', 'Oui. Dans Réglages, ouvrez Compte et serveur et ajoutez chaque compte. Sélectionnez un profil pour changer de médiathèque. Vos favoris Plex dans ReelFin restent sur cet appareil.'),
+  ('À quoi sert ReelFin Companion ?', 'Cette extension facultative pour Jellyfin aide le lecteur à trouver plus vite le point de reprise des fichiers MP4, M4V et MOV compatibles. <a href="companion/">Voir le guide d’installation</a>.'),
   ('ReelFin fournit-il des films ou séries ?', 'Non. Vous apportez votre médiathèque. Les captures et les affiches présentées ici utilisent une collection de démonstration fictive. Aucun film ni aucune série ne sont fournis avec l’app.'),
-  ('Tous les fichiers passent-ils en Direct Play ?', 'Direct Play dépend du fichier, des codecs, des sous-titres et de l’appareil. ReelFin utilise la lecture native Apple. Jellyfin peut remuxer ou transcoder les fichiers qui en ont besoin.'),
-  ('Peut-on regarder hors ligne ?', 'Sur iPhone et iPad, vous pouvez télécharger des titres compatibles si votre compte Jellyfin autorise les téléchargements. La compatibilité et l’espace disponible restent nécessaires. Les téléchargements ne sont pas disponibles sur Apple TV.'),
+  ('Tous les fichiers passent-ils en Direct Play ?', 'Direct Play dépend du fichier, des codecs, des sous-titres et de l’appareil. ReelFin utilise la lecture native Apple. Jellyfin peut adapter le conteneur ou transcoder. Avec Plex, ReelFin lit les originaux compatibles en un seul fichier, avec leurs pistes intégrées prises en charge. Le transcodage Plex et les sous-titres externes sont indisponibles.'),
+  ('Peut-on regarder hors ligne ?', 'Sur iPhone et iPad, vous pouvez télécharger des titres compatibles si votre compte Jellyfin autorise les téléchargements. La compatibilité et l’espace disponible restent nécessaires. Les téléchargements sont indisponibles sur Plex et sur Apple TV.'),
   ('Comment mes données sont-elles traitées ?', 'Votre jeton de session est conservé dans le trousseau Apple. ReelFin ne vend pas vos données et ne fait pas de suivi entre les apps. Des diagnostics de plantage facultatifs peuvent être activés dans une version de production. <a href="{prefix}privacy.html">Lire la politique de confidentialité (en anglais)</a>.'),
-  ('ReelFin est-il disponible sur Mac ?', 'Une expérience dédiée au Mac est en préparation. Elle n’est pas encore disponible au téléchargement public. ReelFin est actuellement disponible sur iPhone, iPad et Apple TV.')
+  ('ReelFin est-il disponible sur Mac ?', 'La version Mac prend en charge Jellyfin. Les fonctions Plex présentées ici concernent l’iPhone, l’iPad et l’Apple TV.')
  ],
  'support':'Assistance', 'beta':'Rejoindre la bêta', 'privacy':'Confidentialité', 'terms':'Conditions',
  'applecredit':'Apple, Apple TV, iPhone, iPad, Mac, App Store et TestFlight sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays.',
- 'footer':'Un client indépendant pour votre médiathèque Jellyfin. Sans affiliation avec Jellyfin.',
+ 'footer':'Un lecteur indépendant pour vos médiathèques, sans affiliation avec Jellyfin ni Plex.',
  'platformlabel':'Plateformes compatibles'
 }}
 
@@ -172,7 +176,7 @@ def render(lang, c):
   <meta property="og:description" content="{c['description']}">
   <meta property="og:url" content="{BASE}{'' if lang=='en' else 'fr/'}">
   <meta property="og:locale" content="{'en_US' if lang=='en' else 'fr_FR'}">
-  <meta property="og:image" content="{BASE}assets/media/home/social-{lang}.jpg?v=2">
+  <meta property="og:image" content="{BASE}assets/media/home/social-{lang}.jpg?v=3">
   <meta property="og:image:alt" content="{c['title']}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -239,7 +243,7 @@ def render(lang, c):
       <h2>{c['everywhere']}</h2>
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['mobile']}</svg><h3>iPhone &amp; iPad</h3><p>iOS / iPadOS 26+</p></div>
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['tv']}</svg><h3>Apple TV</h3><p>tvOS 26+</p></div>
-      <div class="platform platform--future"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['mac']}</svg><h3>Mac</h3><p>{c['future']}</p></div>
+      <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['mac']}</svg><h3>Mac</h3><p>{c['macAvailability']}</p></div>
     </section>
     <section class="section container faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">{c['faqtitle']}</h2><div>{questions}</div></section>
     <section class="final-cta container" id="support" aria-labelledby="download-title">

@@ -78,7 +78,7 @@ def render_updates(root, base, lang, prefix, releases, header, footer):
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{labels['description']}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{base}assets/media/cinema/social-{lang}.jpg">
+  <meta property="og:image" content="{base}assets/media/home/social-{lang}.jpg?v=3">
   <link rel="icon" type="image/png" href="{prefix}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{prefix}assets/site.css?v=cinema-20">
   <link rel="stylesheet" href="{prefix}assets/updates.css?v=2">
