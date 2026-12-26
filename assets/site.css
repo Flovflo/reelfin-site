@@ -131,7 +131,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   .site-header--marketing .site-header__cta { display: inline-flex; font-size: 11px; padding: 9px 12px; }
   .has-menu .menu-toggle { display: flex; }
   .site-header:not(.site-header--marketing) .site-header__inner { flex-wrap: wrap; padding-block: 15px; gap: 15px; }
-  .site-header:not(.site-header--marketing) .site-nav { order: 3; width: 100%; overflow: auto; font-size: 12px; gap: 20px; padding: 3px; }
+  .site-header:not(.site-header--marketing) .site-nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; font-size: 12px; gap: 8px; padding: 3px 0; }
   .site-header:not(.site-header--marketing) .site-header__cta { margin-left: auto; font-size: 11px; }
   .compatibility { grid-template-columns: repeat(3, 1fr); margin-top: 70px; gap: 25px 15px; padding: 28px; border-radius: 20px; }
   .compatibility h2 { grid-column: 1/-1; font-size: 35px; }

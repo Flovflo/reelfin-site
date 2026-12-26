@@ -4,18 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ReelFin Privacy Policy</title>
-    <meta name="description" content="Privacy Policy for ReelFin, the Apple-first Jellyfin client for iPhone, iPad, and Apple TV.">
+    <meta name="description" content="Privacy Policy for ReelFin, the Jellyfin and Plex client for iPhone, iPad, and Apple TV.">
     <meta name="theme-color" content="#101113">
     <meta property="og:title" content="ReelFin Privacy Policy">
-    <meta property="og:description" content="Privacy Policy for ReelFin, the Apple-first Jellyfin client for iPhone, iPad, and Apple TV.">
+    <meta property="og:description" content="Privacy Policy for ReelFin, the Jellyfin and Plex client for iPhone, iPad, and Apple TV.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://flovflo.github.io/reelfin-site/privacy.html">
-    <meta property="og:image" content="https://flovflo.github.io/reelfin-site/assets/media/cinema/social-en.jpg">
+    <meta property="og:url" content="https://reelfin.flowly.ovh/privacy.html">
+    <meta property="og:image" content="https://reelfin.flowly.ovh/assets/media/home/social-en.jpg?v=3">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://flovflo.github.io/reelfin-site/privacy.html">
+    <link rel="canonical" href="https://reelfin.flowly.ovh/privacy.html">
     <link rel="icon" type="image/png" href="assets/media/NEW/reelfin-mark.png">
-    <link rel="stylesheet" href="assets/site.css?v=cinema-1">
-    <script defer src="assets/site.js?v=cinema-1"></script>
+    <link rel="stylesheet" href="assets/site.css?v=cinema-22">
+    <script defer src="assets/site.js?v=cinema-21"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -47,9 +47,9 @@
       <section class="legal-hero">
         <p class="legal-kicker">Privacy Policy</p>
         <h1>Privacy for a <em>self-hosted</em> media app</h1>
-        <p class="legal-lede">ReelFin connects to the Jellyfin server you choose, stores authentication material on-device, and avoids cross-app tracking. This page explains what the app processes, why it does so, and what options users have.</p>
+        <p class="legal-lede">ReelFin connects to your chosen Jellyfin or Plex Media Server, stores authentication material on-device, and avoids cross-app tracking. This page explains what the app processes, why it does so, and what options users have.</p>
         <div class="legal-meta">
-          <span>Last updated: October 4, 2026</span>
+          <span>Last updated December 27, 2026</span>
           <span>Support: <a href="mailto:florian.taffin.pro@gmail.com">florian.taffin.pro@gmail.com</a></span>
         </div>
       </section>
@@ -59,16 +59,17 @@
           <section>
             <h2>Information ReelFin Processes</h2>
             <ul>
-              <li>Your Jellyfin server URL and app preferences, such as playback quality and streaming settings.</li>
-              <li>Your Jellyfin session token after sign-in so the app can authenticate requests to your server.</li>
-              <li>Library metadata returned by your Jellyfin server, including titles, artwork references, playback progress, cast information, and collection rows.</li>
+              <li>Your server address, chosen profile and app preferences, such as playback quality and streaming settings.</li>
+              <li>Your Jellyfin or Plex server session token after sign-in so the app can authenticate requests to your server.</li>
+              <li>Library metadata returned by your server, including titles, artwork references, playback progress, cast information, and collection rows.</li>
+              <li>For Plex, a random installation identifier, the linked account name and ID, available server addresses, and favourites saved on this device.</li>
               <li>Optional crash diagnostics if Sentry is enabled by the publisher in a production build.</li>
             </ul>
           </section>
           <section>
             <h2>How Data Is Used</h2>
             <ul>
-              <li>To sign you in to your Jellyfin server and keep the session active.</li>
+              <li>To sign you in to Jellyfin or Plex and keep the session active.</li>
               <li>To render your library, continue-watching state, and playback context.</li>
               <li>To support playback, subtitle selection, diagnostics, and sync behavior.</li>
               <li>To investigate crashes and stability regressions when crash reporting is enabled.</li>
@@ -80,11 +81,11 @@
           </section>
           <section>
             <h2>Retention</h2>
-            <p>Signing out clears the stored sign-in session and deletes its token from Apple Keychain. Cached artwork and library metadata may remain until the cache is evicted or the app is removed. Apple Keychain items can survive app removal; sign out before removing ReelFin if you want it to delete its stored token. Your Jellyfin server controls its own account, token validity, playback history, and retention; you can revoke access on that server.</p>
+            <p>Switching profiles keeps your saved accounts on this device. Signing out removes the active session and its token from Keychain. Cached artwork and library data can remain until the cache is cleared. Keychain items can survive app removal. Sign out of each profile before removing ReelFin if you want to delete its saved sign-in. Your server and account provider control their own account data, playback history and access settings.</p>
           </section>
           <section>
             <h2>Third Parties</h2>
-            <p>ReelFin communicates directly with the Jellyfin server configured by the user. If crash reporting is enabled by the publisher, limited crash and diagnostic events may be sent to Sentry.</p>
+            <p>ReelFin connects to the Jellyfin or Plex Media Server you select. When you choose Plex, ReelFin contacts Plex to obtain a temporary sign-in code, identify your account and discover available servers. These requests include an installation identifier. Plex handles the account sign-in. Playback activity is shared with the selected server. If crash reporting is enabled by the publisher, limited crash and diagnostic events may be sent to Sentry.</p>
           </section>
           <section>
             <h2>Children</h2>
@@ -102,7 +103,7 @@
             <li>Tokens stay in Apple Keychain-backed secure storage.</li>
             <li>Preferences and lightweight metadata remain on-device.</li>
             <li>ReelFin is not built around advertising or cross-app tracking.</li>
-            <li>The Jellyfin server you connect to remains under your control.</li>
+            <li>You choose the Jellyfin or Plex server and can revoke access.</li>
           </ul>
           <div class="legal-contact">
             <h3>Questions about privacy?</h3>
@@ -120,7 +121,7 @@
           </span>
           <span>ReelFin</span>
         </a>
-        <p>Independent native client for self-hosted Jellyfin libraries on Apple platforms.</p>
+        <p>Independent client for Jellyfin and Plex libraries on iPhone, iPad and Apple TV.</p>
       </div>
 
       <nav class="site-footer__links" aria-label="Footer navigation">
