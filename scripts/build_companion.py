@@ -8,7 +8,7 @@ GUIDE = {
     'fr': dict(
         title='Installer ReelFin Companion sur Jellyfin',
         intro="Reprenez un film au bon endroit. Avec l’extension, Jellyfin peut indiquer au lecteur où commencer à charger la vidéo pendant qu’il en lit les métadonnées.",
-        audience="L’extension est facultative. Elle s’installe une seule fois sur le serveur Jellyfin. Si quelqu’un d’autre gère le serveur, envoyez-lui ce guide. Sur Plex, vous n’avez rien à installer.",
+        audience="L’extension est facultative. Elle s’installe une seule fois sur le serveur Jellyfin. Si quelqu’un d’autre gère le serveur, envoyez-lui ce guide. L’intégration Plex à venir ne nécessitera aucune extension.",
         prerequisites="Accès administrateur · Jellyfin 12.1 à 12.4",
         version="Version de test 1.0.1.0 · Vérifiée sur Mac avec puce Apple",
         first="Avant de commencer", jump="Aller à l’installation", heading="Installation sur le serveur",
@@ -32,7 +32,7 @@ GUIDE = {
     'en': dict(
         title='Install ReelFin Companion on Jellyfin',
         intro="Pick up where you left off. With Companion, Jellyfin can tell the player where to start loading your video while it reads the file’s metadata.",
-        audience="Companion is optional. Install it once on the Jellyfin server. If someone else manages the server, share this guide with them. Plex needs no plugin.",
+        audience="Companion is optional. Install it once on the Jellyfin server. If someone else manages the server, share this guide with them. The upcoming Plex integration will work without a plugin.",
         prerequisites="Administrator access · Jellyfin 12.1 to 12.4",
         version="Test build 1.0.1.0 · Verified on Apple silicon Macs",
         first="Before you start", jump="Go to installation", heading="Server installation",
