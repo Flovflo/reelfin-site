@@ -31,6 +31,7 @@ COPY = {
   ('Resume','iPhone','The film details show the position saved on your server.'),
   ('Episodes','iPad','Browse episodes by season just below the series synopsis.')
  ],
+ 'guide':'Install the plugin', 'guideText':'Run a Jellyfin server? Prepare resume points for compatible MP4 files with the optional Companion plugin.',
  'player':'The player', 'playerTitle':'Less waiting. More watching.',
  'playerBody':'Missed a line? Jump back ten seconds. ReelFin can replay a scene from its cache without fetching it again from your server.',
  'playerAlt':'ReelFin playback settings on iPhone 18 Pro Max', 'notes':'Explore version 1.0.6',
@@ -75,6 +76,7 @@ COPY = {
   ('La reprise','iPhone','La fiche du film affiche la position enregistrée sur votre serveur.'),
   ('Les épisodes','iPad','Parcourez les épisodes de chaque saison sous le résumé de la série.')
  ],
+ 'guide':'Installer l’extension', 'guideText':'Vous gérez un serveur Jellyfin ? Préparez les points de reprise des MP4 compatibles avec cette extension facultative.',
  'player':'Le lecteur', 'playerTitle':'Moins d’attente. Plus de cinéma.',
  'playerBody':'Une réplique vous échappe ? Revenez dix secondes en arrière. ReelFin réutilise les scènes en mémoire pour éviter de les charger à nouveau.',
  'playerAlt':'Menu des réglages dans le lecteur ReelFin sur iPhone 18 Pro Max',
@@ -183,7 +185,7 @@ def render(lang, c):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{p}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{p}assets/site.css?v=cinema-21">
-  <link rel="stylesheet" href="{p}assets/home.css?v=4">
+  <link rel="stylesheet" href="{p}assets/home.css?v=5">
   <script defer src="{p}assets/emblem.js?v=2"></script>
   <script defer src="{p}assets/site.js?v=cinema-21"></script>
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'MobileApplication','name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
@@ -244,6 +246,10 @@ def render(lang, c):
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['mobile']}</svg><h3>iPhone &amp; iPad</h3><p>iOS / iPadOS 26+</p></div>
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['tv']}</svg><h3>Apple TV</h3><p>tvOS 26+</p></div>
       <div class="platform"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">{ICONS['mac']}</svg><h3>Mac</h3><p>{c['macAvailability']}</p></div>
+    </section>
+    <section class="container plugin-guide" aria-labelledby="plugin-title">
+      <div><h2 id="plugin-title">ReelFin Companion</h2><p>{c['guideText']}</p></div>
+      <a class="notes" href="companion/">{c['guide']} <span aria-hidden="true">→</span></a>
     </section>
     <section class="section container faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">{c['faqtitle']}</h2><div>{questions}</div></section>
     <section class="final-cta container" id="support" aria-labelledby="download-title">
