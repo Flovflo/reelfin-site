@@ -18,10 +18,10 @@ ICONS = {
 COPY = {
 'en': {
  'skip':'Skip to content', 'nav':'Primary navigation', 'app':'The app', 'faq':'FAQ', 'menu':'Open navigation',
- 'path':'index.html', 'prefix':'', 'title':'ReelFin for Jellyfin · Plex support coming soon',
- 'description':'Watch your Jellyfin library on iPhone, iPad and Apple TV. Plex support is coming soon. Learn how to set up ReelFin Companion on your Jellyfin server.',
- 'tagline':'Jellyfin now. Plex soon.',
- 'intro':'Pick up where you left off. Watch your movies and shows on iPhone, iPad and Apple TV.',
+ 'path':'index.html', 'prefix':'', 'title':'ReelFin – Free Jellyfin player for iPhone, iPad and Apple TV',
+ 'description':'Download movies and episodes from your Jellyfin server to watch offline on iPhone or iPad. Resume on Apple TV with ReelFin, a free Jellyfin client.',
+ 'tagline':'Free Jellyfin player',
+ 'intro':'Download an episode from your Jellyfin server. Watch offline on iPhone or iPad, then reconnect and finish it on Apple TV.',
  'download':'Download', 'downloadfull':'Download on the App Store', 'preview':'View player',
  'tour':'Inside ReelFin', 'credit':'Demo library · Content not included',
  'previous':'Previous screenshot', 'next':'Next screenshot', 'close':'Close', 'enlarge':'Enlarge',
@@ -47,7 +47,7 @@ COPY = {
  'everywhere':'Compatibility', 'macAvailability':'macOS 26+ · Jellyfin', 'faqtitle':'Common questions',
  'closing':'Your library awaits.', 'closingbody':'The current release requires access to a Jellyfin server.',
  'questions':[
-  ('How do I connect my Jellyfin library?', 'Enter the server address and sign in or use Quick Connect. You need an account on a Jellyfin server that you have permission to use.'),
+  ('How do I connect my Jellyfin library?', 'Enter the server address and sign in. On Apple TV you can also use Quick Connect if enabled on your server. You need an account on a Jellyfin server that you have permission to use.'),
   ('When can I use Plex?', 'Plex support is coming to iPhone, iPad and Apple TV. You will be able to link a Plex account with a code, choose a server with a direct HTTPS connection and switch between profiles in Settings. The current App Store version supports Jellyfin.'),
   ('What is ReelFin Companion?', 'An optional Jellyfin plugin that helps ReelFin locate resume points in supported MP4, M4V and MOV files. <a href="companion/">See the installation guide</a>.'),
   ('Does ReelFin include movies or shows?', 'No. You bring your library. The screenshots and poster artwork on this page use a fictional demonstration collection. No movies or shows are supplied with the app.'),
@@ -63,10 +63,10 @@ COPY = {
 },
 'fr': {
  'skip':'Aller au contenu', 'nav':'Navigation principale', 'app':'L’app', 'faq':'FAQ', 'menu':'Ouvrir la navigation',
- 'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin pour Jellyfin · Plex arrive bientôt',
- 'description':'Retrouvez vos films et séries Jellyfin sur iPhone, iPad et Apple TV. Plex arrive bientôt. Découvrez comment installer ReelFin Companion sur votre serveur Jellyfin.',
- 'tagline':'Jellyfin et bientôt Plex.',
- 'intro':'Retrouvez vos films et séries sur iPhone, iPad et Apple TV. Reprenez là où vous vous êtes arrêté.',
+ 'path':'fr/index.html', 'prefix':'../', 'title':'ReelFin – Lecteur Jellyfin gratuit pour iPhone, iPad et Apple TV',
+ 'description':'Téléchargez vos films et séries Jellyfin sur iPhone ou iPad pour les regarder hors ligne. Reprenez sur Apple TV avec ReelFin, un lecteur gratuit.',
+ 'tagline':'Lecteur Jellyfin gratuit',
+ 'intro':'Téléchargez un épisode depuis votre serveur Jellyfin. Regardez-le hors ligne sur iPhone ou iPad, puis reconnectez-vous pour le finir sur Apple TV.',
  'download':'Télécharger', 'downloadfull':'Télécharger sur l’App Store', 'preview':'Voir le lecteur',
  'tour':'L’app en images', 'credit':'Médiathèque de démonstration · Contenus non inclus',
  'previous':'Capture précédente', 'next':'Capture suivante', 'close':'Fermer', 'enlarge':'Agrandir',
@@ -93,7 +93,7 @@ COPY = {
  'everywhere':'Compatibilité', 'macAvailability':'macOS 26+ · Jellyfin', 'faqtitle':'Questions fréquentes',
  'closing':'Votre médiathèque vous attend.', 'closingbody':'La version actuelle nécessite un accès à un serveur Jellyfin.',
  'questions':[
-  ('Comment connecter ma médiathèque Jellyfin ?', 'Saisissez l’adresse du serveur, puis connectez-vous avec votre compte ou Quick Connect. Vous devez disposer d’un accès à un serveur Jellyfin.'),
+  ('Comment connecter ma médiathèque Jellyfin ?', 'Saisissez l’adresse du serveur, puis connectez-vous. Sur Apple TV, vous pouvez aussi utiliser Quick Connect si votre serveur le permet. Vous devez disposer d’un accès à un serveur Jellyfin.'),
   ('Quand pourrai-je utiliser Plex ?', 'Plex arrive sur iPhone, iPad et Apple TV. Vous pourrez associer un compte par code, choisir un serveur accessible en HTTPS direct et changer de profil dans les réglages. La version actuelle sur l’App Store fonctionne avec Jellyfin.'),
   ('À quoi sert ReelFin Companion ?', 'Cette extension facultative pour Jellyfin aide le lecteur à trouver plus vite le point de reprise des fichiers MP4, M4V et MOV compatibles. <a href="companion/">Voir le guide d’installation</a>.'),
   ('ReelFin fournit-il des films ou séries ?', 'Non. Vous apportez votre médiathèque. Les captures et les affiches présentées ici utilisent une collection de démonstration fictive. Aucun film ni aucune série ne sont fournis avec l’app.'),
@@ -111,7 +111,7 @@ COPY = {
 
 def chrome(lang, c, p, section=''):
  home='../' if section else ''
- path=section+'/' if section else 'index.html'
+ path=section+'/' if section else ''
  updates=section=='updates'
  current=' aria-current="page"' if updates else ''
  updates_link=f'<a href="{home}updates/"{current}>{LABELS[lang]["nav"]}</a>'
@@ -122,7 +122,7 @@ def chrome(lang, c, p, section=''):
     <div class="site-header__inner">
       <a class="brand" href="{home}#top" aria-label="ReelFin">{brand}</a>
       <nav class="site-nav" aria-label="{c['nav']}">{links}</nav>
-      <nav class="language-switch" aria-label="{'Language' if lang=='en' else 'Langue'}"><a href="{p}{path}" lang="en" hreflang="en" {'aria-current="page"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{p}fr/{path}" lang="fr" hreflang="fr" {'aria-current="page"' if lang=='fr' else ''}>FR</a></nav>
+      <nav class="language-switch" aria-label="{'Language' if lang=='en' else 'Langue'}"><a href="{p}{path or './'}" lang="en" hreflang="en" {'aria-current="page"' if lang=='en' else ''}>EN</a><span aria-hidden="true">/</span><a href="{p}fr/{path}" lang="fr" hreflang="fr" {'aria-current="page"' if lang=='fr' else ''}>FR</a></nav>
       <a class="button button--primary site-header__cta" href="{STORE}">App Store <span class="arrow" aria-hidden="true">↗</span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="{c['menu']}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
@@ -178,7 +178,7 @@ def render(lang, c):
   <meta property="og:description" content="{c['description']}">
   <meta property="og:url" content="{BASE}{'' if lang=='en' else 'fr/'}">
   <meta property="og:locale" content="{'en_US' if lang=='en' else 'fr_FR'}">
-  <meta property="og:image" content="{BASE}assets/media/home/social-{lang}.jpg?v=3">
+  <meta property="og:image" content="{BASE}assets/media/home/social-{lang}.jpg?v=5">
   <meta property="og:image:alt" content="{c['title']}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -188,7 +188,7 @@ def render(lang, c):
   <link rel="stylesheet" href="{p}assets/home.css?v=5">
   <script defer src="{p}assets/emblem.js?v=2"></script>
   <script defer src="{p}assets/site.js?v=cinema-21"></script>
-  <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'MobileApplication','name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'SoftwareApplication','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+, macOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE+('fr/' if lang=='fr' else ''),'inLanguage':lang,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
 </head>
 <body class="home">
 {header}
