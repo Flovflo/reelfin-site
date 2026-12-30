@@ -3,7 +3,7 @@
 from pathlib import Path
 from html import escape
 import json
-from build_offline import render_offline
+from build_guides import GUIDES, render_guide
 from build_companion import render_companion
 from build_updates import render_updates, LABELS
 
@@ -42,7 +42,7 @@ COPY = {
  'duotitle':'Open or closed.',
  'duobody':'Browse your library on the large inner display. Close your iPhone Duo and pick up the episode on the outer screen.',
  'duoalt':'A series page on the outer display of iPhone Duo',
- 'tvtitle':'A head start on playback.',
+ 'tvtitle':'Jellyfin on Apple TV.',
  'tvbody':'ReelFin can start preparing your next scene as soon as you highlight a title on Apple TV. Compatible videos play directly without transcoding.',
  'tvalt':'ReelFin Home on Apple TV with films and shows to resume',
  'everywhere':'Compatibility', 'macAvailability':'macOS 26+ · Jellyfin', 'faqtitle':'Common questions',
@@ -88,7 +88,7 @@ COPY = {
  'duotitle':'Ouvert ou fermé.',
  'duobody':'Parcourez votre médiathèque sur le grand écran intérieur. Une fois l’iPhone Duo refermé, retrouvez votre épisode sur l’écran extérieur.',
  'duoalt':'Fiche de série sur l’écran extérieur de l’iPhone Duo',
- 'tvtitle':'Un temps d’avance.',
+ 'tvtitle':'Jellyfin sur Apple TV.',
  'tvbody':'Dès que vous sélectionnez un titre sur Apple TV, ReelFin peut préparer la reprise. Sur les fichiers compatibles, la lecture démarre directement, sans conversion.',
  'tvalt':'Accueil de ReelFin sur Apple TV avec les films et séries à reprendre',
  'everywhere':'Compatibilité', 'macAvailability':'macOS 26+ · Jellyfin', 'faqtitle':'Questions fréquentes',
@@ -175,6 +175,8 @@ def render(lang, c):
   <link rel="alternate" hreflang="fr" href="{BASE}fr/">
   <link rel="alternate" hreflang="x-default" href="{BASE}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ReelFin">
+  <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'WebSite','url':BASE,'name':'ReelFin','inLanguage':['en','fr']})}</script>
   <meta property="og:title" content="{c['title']}">
   <meta property="og:description" content="{c['description']}">
   <meta property="og:url" content="{BASE}{'' if lang=='en' else 'fr/'}">
@@ -231,7 +233,7 @@ def render(lang, c):
       </section>
     </div>
     <section class="container tv-feature" id="tvos">
-      <div><p class="eyebrow">Apple TV</p><h2>{c['tvtitle']}</h2><p>{c['tvbody']}</p></div>
+      <div><p class="eyebrow">Apple TV</p><h2>{c['tvtitle']}</h2><p>{c['tvbody']}</p><a class="notes" href="jellyfin-apple-tv/">{'Connect Jellyfin to Apple TV' if lang=='en' else 'Connecter Jellyfin à l’Apple TV'} →</a></div>
       {capture(f"{media}tv-{lang}.webp",c['tvalt'],1660,934)}
     </section>
     <dialog aria-labelledby="frame-title" class="viewer">
@@ -270,6 +272,7 @@ if __name__=='__main__':
   render(lang,copy)
   prefix='../'+copy['prefix']
   render_updates(ROOT,BASE,lang,prefix,releases,*chrome(lang,copy,prefix,'updates'))
-  render_offline(ROOT,BASE,STORE,lang,prefix,*chrome(lang,copy,prefix,'jellyfin-offline'),copy['downloadfull'])
+  for slug in GUIDES:
+   render_guide(ROOT,BASE,STORE,lang,prefix,*chrome(lang,copy,prefix,slug),copy['downloadfull'],slug)
   render_companion(ROOT,BASE,lang,prefix,*chrome(lang,copy,prefix,'companion'))
  print('Rendered homepages, the Companion guide, release notes and RSS feeds in English and French')

@@ -1,6 +1,6 @@
-"""Static Jellyfin download instructions shared by both releases."""
+"""Render the Jellyfin guides with shared navigation and language links."""
 
-COPY = {
+OFFLINE = {
     'fr': (
         'Regarder Jellyfin hors ligne sur iPhone et iPad',
         'Téléchargez un film ou une saison avec ReelFin, vérifiez la lecture avant de partir et synchronisez votre progression au retour.',
@@ -32,9 +32,47 @@ COPY = {
 }
 
 
-def render_offline(root, base, store, lang, prefix, header, footer, label):
-    title, summary, requirements, steps, help_title, help_text, home = COPY[lang]
-    folder = 'jellyfin-offline/'
+TV = {
+    'fr': (
+        'Comment regarder Jellyfin sur Apple TV',
+        'Connectez ReelFin à votre serveur avec Quick Connect. Votre téléphone suffit pour autoriser la connexion sans saisir de mot de passe à la télécommande.',
+        'Installez ReelFin gratuitement sur une Apple TV sous tvOS 26 ou version ultérieure. Munissez-vous de l’adresse de votre serveur et ouvrez Jellyfin dans le navigateur de votre téléphone.',
+        [
+            ('Affichez le code sur le téléviseur', 'Dans ReelFin sur Apple TV, choisissez Quick Connect pour Jellyfin. Saisissez l’adresse de votre serveur si elle vous est demandée. Laissez le code à six caractères affiché.'),
+            ('Autorisez votre Apple TV', 'Sur le téléphone, connectez-vous au même serveur avec le profil à utiliser sur la TV. Ouvrez les paramètres de Jellyfin, puis Quick Connect. Recopiez le code affiché par votre Apple TV et confirmez.'),
+            ('Retrouvez votre épisode', 'Une fois la médiathèque affichée sur la TV, ouvrez la fiche de la série et choisissez la reprise. Si vous avez regardé un épisode hors ligne, reconnectez d’abord votre iPhone ou iPad au serveur avec ce même compte.'),
+            ('Choisissez la langue du film', 'Pendant la lecture, ouvrez les commandes du lecteur et choisissez une piste audio ou des sous-titres parmi les pistes disponibles pour cette vidéo.'),
+        ],
+        'Le code ne fonctionne pas ?',
+        'Si le code a expiré, relancez Quick Connect sur le téléviseur. Si cette fonction est désactivée sur votre serveur, utilisez votre identifiant et votre mot de passe Jellyfin. Si le serveur est introuvable, vérifiez que son adresse s’ouvre sur un appareil connecté au même réseau que la TV. <a href="https://jellyfin.org/docs/general/server/quick-connect/">Aide Quick Connect de Jellyfin</a>.',
+        'Découvrir ReelFin sur Apple TV',
+    ),
+    'en': (
+        'How to watch Jellyfin on Apple TV',
+        'Use Quick Connect to sign in to ReelFin with your phone. You can leave the remote on the couch while you approve the sign-in.',
+        'Install ReelFin for free on an Apple TV running tvOS 26 or later. Have your server address ready and open Jellyfin in a browser on your phone.',
+        [
+            ('Get a code on your TV', 'In ReelFin on Apple TV, choose Quick Connect for Jellyfin. Enter your server address if asked. Keep the six-character code on screen.'),
+            ('Approve your Apple TV', 'On your phone, sign in to the same server with the account you want to use on the TV. Open Jellyfin settings and select Quick Connect. Enter the code shown on your own TV and confirm.'),
+            ('Pick up your episode', 'When your library appears on the TV, open the series and choose Resume. If you watched offline, reconnect your iPhone or iPad to the server with the same account first.'),
+            ('Choose audio and subtitles', 'During playback, open the player controls and choose an audio or subtitle track from the options available for that video.'),
+        ],
+        'Code not working?',
+        'If it expired, restart Quick Connect on the TV. If your server has disabled Quick Connect, sign in with your Jellyfin username and password. If ReelFin cannot find your server, check that its address opens on a device on the same network as the TV. <a href="https://jellyfin.org/docs/general/server/quick-connect/">Jellyfin Quick Connect help</a>.',
+        'Explore ReelFin on Apple TV',
+    ),
+}
+
+GUIDES = {'jellyfin-offline': OFFLINE, 'jellyfin-apple-tv': TV}
+
+
+def render_guide(root, base, store, lang, prefix, header, footer, label, slug):
+    title, summary, requirements, steps, help_title, help_text, home = GUIDES[slug][lang]
+    folder = slug + '/'
+    tv = slug == 'jellyfin-apple-tv'
+    other = 'jellyfin-offline' if tv else 'jellyfin-apple-tv'
+    alt = 'Accueil ReelFin sur Apple TV' if lang == 'fr' else 'ReelFin Home on Apple TV'
+    picture = f'<img src="{prefix}assets/media/home/tv-{lang}.webp" width="1660" height="934" style="width:100%;height:auto;border-radius:16px" loading="lazy" alt="{alt}">' if tv else ''
     path = ('fr/' if lang == 'fr' else '') + folder
     directory = root / path
     directory.mkdir(parents=True, exist_ok=True)
@@ -71,7 +109,8 @@ def render_offline(root, base, store, lang, prefix, header, footer, label):
     li::marker {{color:var(--accent);font-weight:bold}}
     li h2 {{display:inline}}
     h2 {{font-size:24px;line-height:1.25;letter-spacing:-.025em}}
-    main a:last-child {{color:var(--accent);text-decoration:underline}}
+    main img {{margin-bottom:28px}}
+    main a:not(.button) {{color:var(--accent);text-decoration:underline}}
   </style>
 </head>
 <body id="top">
@@ -82,8 +121,10 @@ def render_offline(root, base, store, lang, prefix, header, footer, label):
   <p>{requirements}</p>
   <a class="button button--primary" href="{store}">{label} ↗</a>
   <ol>{items}</ol>
+{picture}
   <h2>{help_title}</h2><p>{help_text}</p>
-  <a href="../#overview">{home} →</a>
+  <p><a href="../{other}/">{GUIDES[other][lang][0]}</a></p>
+  <a href="../#{'tvos' if tv else 'overview'}">{home} →</a>
 </main>
 {footer}
 </body>
