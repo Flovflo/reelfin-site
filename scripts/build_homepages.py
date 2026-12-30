@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 import json
+from build_offline import render_offline
 from build_companion import render_companion
 from build_updates import render_updates, LABELS
 
@@ -220,7 +221,7 @@ def render(lang, c):
     </section>
     <div class="container portable">
       <section id="overview">
-        <p class="eyebrow">iPhone &amp; iPad</p><h2>{c['downloads']}</h2><p>{c['downloadsbody']}</p>
+        <p class="eyebrow">iPhone &amp; iPad</p><h2>{c['downloads']}</h2><p>{c['downloadsbody']}<br><a class="notes" href="jellyfin-offline/">{'How to download from Jellyfin' if lang=='en' else 'Télécharger depuis Jellyfin'} →</a></p>
         {capture(f"{media}phone-{lang}.webp",c['phonealt'],420,857,'pro-max')}
       </section>
       <section id="duo">
@@ -268,5 +269,6 @@ if __name__=='__main__':
   render(lang,copy)
   prefix='../'+copy['prefix']
   render_updates(ROOT,BASE,lang,prefix,releases,*chrome(lang,copy,prefix,'updates'))
+  render_offline(ROOT,BASE,STORE,lang,prefix,*chrome(lang,copy,prefix,'jellyfin-offline'),copy['downloadfull'])
   render_companion(ROOT,BASE,lang,prefix,*chrome(lang,copy,prefix,'companion'))
  print('Rendered homepages, the Companion guide, release notes and RSS feeds in English and French')
