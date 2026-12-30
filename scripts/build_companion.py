@@ -102,6 +102,7 @@ def render_companion(root, base, lang, prefix, header, footer):
   <link rel="stylesheet" href="{prefix}assets/companion.css?v=1">
   <script type="application/ld+json">{schema}</script>
   <script defer src="{prefix}assets/site.js?v=cinema-19"></script>
+  <script defer src="{prefix}assets/analytics.js?v=1"></script>
   <script defer src="{prefix}assets/companion.js?v=1"></script>
 </head>
 <body id="top" class="guide">

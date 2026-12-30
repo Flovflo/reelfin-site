@@ -189,6 +189,7 @@ def render(lang, c):
   <link rel="stylesheet" href="{p}assets/home.css?v=5">
   <script defer src="{p}assets/emblem.js?v=2"></script>
   <script defer src="{p}assets/site.js?v=cinema-21"></script>
+  <script defer src="{p}assets/analytics.js?v=1"></script>
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'SoftwareApplication','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'name':'ReelFin','operatingSystem':'iOS 26+, iPadOS 26+, tvOS 26+, macOS 26+','applicationCategory':'EntertainmentApplication','description':c['description'],'url':BASE+('fr/' if lang=='fr' else ''),'inLanguage':lang,'downloadUrl':STORE,'author':{'@type':'Person','name':'Florian Taffin'}},ensure_ascii=False)}</script>
 </head>
 <body class="home">

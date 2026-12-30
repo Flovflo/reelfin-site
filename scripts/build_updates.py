@@ -83,6 +83,7 @@ def render_updates(root, base, lang, prefix, releases, header, footer):
   <link rel="stylesheet" href="{prefix}assets/site.css?v=cinema-20">
   <link rel="stylesheet" href="{prefix}assets/updates.css?v=2">
   <script defer src="{prefix}assets/site.js?v=cinema-19"></script>
+  <script defer src="{prefix}assets/analytics.js?v=1"></script>
 </head>
 <body>
 {header}

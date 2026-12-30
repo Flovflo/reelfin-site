@@ -14,8 +14,14 @@ python3 -m http.server 8136 --bind 127.0.0.1
 
 `index.html` and `fr/index.html` are checked-in static output. Edit the copy or
 shared markup in `scripts/build_homepages.py`, then rerun it. Python's standard
-library is sufficient; there are no runtime dependencies, external fonts,
-analytics scripts or cookie storage on the marketing site.
+library is sufficient; the static pages work without JavaScript or external fonts.
+
+On the production hostname only, assets/analytics.js loads Google Analytics
+after opt-in. The footer reopens the choice. The GA4 web stream has enhanced
+measurement off. A page view and app_store_click are the primary metrics.
+The click measures a referral, never an install. Keep ad features disabled.
+When changing the script, bump its query version in the page generators and
+the manually maintained support, privacy and terms files.
 
 The shared CSS also styles the existing support, privacy and terms pages. Their
 policy and support wording is maintained directly in those HTML files.

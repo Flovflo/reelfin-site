@@ -60,6 +60,7 @@ def render_offline(root, base, store, lang, prefix, header, footer, label):
   <link rel="icon" href="{prefix}assets/media/NEW/reelfin-mark.png">
   <link rel="stylesheet" href="{prefix}assets/site.css?v=cinema-21">
   <script defer src="{prefix}assets/site.js?v=cinema-21"></script>
+  <script defer src="{prefix}assets/analytics.js?v=1"></script>
   <style>
     main {{max-width:760px;padding-block:clamp(44px,7vw,100px)}}
     h1 {{font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}}
